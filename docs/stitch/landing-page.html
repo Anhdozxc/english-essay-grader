@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BandCraft AI — Master IELTS Writing with Examiner-Grade AI Feedback</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "secondary": "#006c49",
+            "on-primary-fixed": "#0f0069",
+            "secondary-container": "#6cf8bb",
+            "outline": "#777587",
+            "surface-container-low": "#f2f3ff",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-surface": "#283044",
+            "on-tertiary-container": "#ffd4a4",
+            "on-surface-variant": "#464555",
+            "primary-container": "#4f46e5",
+            "surface-bright": "#faf8ff",
+            "on-primary-container": "#dad7ff",
+            "surface-tint": "#4d44e3",
+            "primary": "#3525cd",
+            "background": "#faf8ff",
+            "outline-variant": "#c7c4d8",
+            "surface": "#faf8ff",
+            "tertiary-fixed": "#ffddb8",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#00714d",
+            "on-tertiary-fixed-variant": "#653e00",
+            "secondary-fixed-dim": "#4edea3",
+            "tertiary": "#684000",
+            "on-secondary-fixed": "#002113",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-primary": "#c3c0ff",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-container-high": "#e2e7ff",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#885500",
+            "surface-container": "#eaedff",
+            "surface-container-highest": "#dae2fd",
+            "primary-fixed": "#e2dfff",
+            "secondary-fixed": "#6ffbbe",
+            "surface-variant": "#dae2fd",
+            "on-surface": "#131b2e",
+            "on-primary-fixed-variant": "#3323cc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "essay-reading": ["Newsreader"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "essay-reading": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .card-resting {
+      box-shadow: 0 1px 2px rgba(19, 27, 46, 0.04), 0 4px 12px rgba(19, 27, 46, 0.03);
+    }
+    .card-elevated {
+      box-shadow: 0 4px 6px -1px rgba(19, 27, 46, 0.05), 0 12px 24px -4px rgba(19, 27, 46, 0.08);
+    }
+    .band-glow {
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.15), 0 8px 20px -4px rgba(79, 70, 229, 0.22);
+    }
+    .highlight-grammar {
+      background-color: rgba(186, 26, 26, 0.08);
+      border-bottom: 2px solid #ba1a1a;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+    .highlight-grammar:hover, .highlight-grammar.active-hl {
+      background-color: rgba(186, 26, 26, 0.16);
+    }
+    .highlight-vocab {
+      background-color: rgba(104, 64, 0, 0.08);
+      border-bottom: 2px solid #885500;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+    .highlight-vocab:hover, .highlight-vocab.active-hl {
+      background-color: rgba(104, 64, 0, 0.16);
+    }
+    .highlight-upgrade {
+      background-color: rgba(0, 108, 73, 0.08);
+      border-bottom: 2px solid #006c49;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+    .highlight-upgrade:hover, .highlight-upgrade.active-hl {
+      background-color: rgba(0, 108, 73, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">BandCraft AI</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-on-surface-variant font-medium hover:text-on-surface transition-colors duration-150" href="#studio">Writing Studio</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant font-medium hover:text-on-surface transition-colors duration-150" href="#features">Analytics</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant font-medium hover:text-on-surface transition-colors duration-150" href="#pricing">Pricing</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="text-label-lg font-label-lg text-on-surface-variant font-medium px-3.5 py-2 rounded-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-150" href="#">Sign In</a>
+<a class="text-label-lg font-label-lg bg-primary-container text-on-primary font-semibold px-4 py-2 rounded-lg hover:bg-primary active:scale-[0.98] transition-all duration-150 shadow-sm" href="#studio">Start Writing</a>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28" id="studio">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+<!-- Left Column: Copy & CTA -->
+<div class="lg:col-span-6 space-y-7">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/70 card-resting">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-wide">Calibrated to Official IELTS Band Descriptors</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface lg:text-[46px] lg:leading-[54px] tracking-tight">
+              Master IELTS Writing with Examiner-Grade AI Feedback
+            </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+              Receive instant, line-by-line diagnostics across Task Achievement, Coherence, Lexical Resource, and Grammar—with actionable Band 8.5+ rewrites in seconds.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-1">
+<a class="inline-flex items-center gap-2 bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold px-6 py-3 rounded-lg hover:bg-primary active:scale-[0.98] transition-all duration-150 shadow-sm" href="#pricing">
+<span>Start Writing Free</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-surface-container-lowest text-on-surface font-label-lg text-label-lg font-medium px-5 py-3 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-all duration-150" href="#features">
+<span class="material-symbols-outlined text-[18px] text-primary-container">play_circle</span>
+<span>See How It Works</span>
+</a>
+</div>
+<div class="flex items-center gap-6 pt-3 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span>No credit card required</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span>Task 1 &amp; Task 2 Academic</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Mini Essay Preview Widget -->
+<div class="lg:col-span-6">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 card-elevated overflow-hidden">
+<!-- Widget Top Bar -->
+<div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant/60 bg-surface-container-low/50">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">description</span>
+<span class="text-label-md font-label-md text-on-surface font-semibold">IELTS Task 2 — Urbanization &amp; Public Transit</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest border border-primary-container/30 band-glow">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-label-md font-label-md font-bold text-primary-container tabular-nums">Band 7.5</span>
+</div>
+</div>
+<!-- Essay Excerpt -->
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Click any highlighted phrase to inspect AI feedback</span>
+<span class="tabular-nums">278 words</span>
+</div>
+<p class="font-essay-reading text-essay-reading text-on-surface leading-relaxed">
+                  While expanding highway networks may temporarily alleviate traffic congestion, 
+                  <span class="highlight-grammar active-hl px-1 rounded-sm" id="hl-grammar" onclick="selectFeedback('grammar')">it often encourage</span> 
+                  greater reliance on private vehicles. Consequently, municipal authorities should prioritize 
+                  <span class="highlight-vocab px-1 rounded-sm" id="hl-vocab" onclick="selectFeedback('vocab')">making better</span> 
+                  public transportation systems, which can 
+                  <span class="highlight-upgrade px-1 rounded-sm" id="hl-upgrade" onclick="selectFeedback('upgrade')">substantially mitigate carbon emissions</span> 
+                  over the long term.
+                </p>
+<!-- Legend Pills -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/60 text-on-error-container text-label-sm font-label-sm" onclick="selectFeedback('grammar')">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Grammar
+                  </button>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant text-label-sm font-label-sm" onclick="selectFeedback('vocab')">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Vocabulary
+                  </button>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/60 text-on-secondary-container text-label-sm font-label-sm" onclick="selectFeedback('upgrade')">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Band 8.0+ Upgrade
+                  </button>
+</div>
+</div>
+<!-- Interactive Inspector Panel -->
+<div class="px-6 py-4 bg-surface-container-low/70 border-t border-outline-variant/60" id="feedback-inspector">
+<div class="flex items-start justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container" id="fb-badge">Grammar · Subject-Verb Agreement</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant" id="fb-explanation">
+                      Singular subject <span class="font-semibold text-on-surface">"it"</span> requires the third-person singular verb <span class="font-semibold text-secondary">"encourages"</span>.
+                    </p>
+</div>
+<div class="shrink-0 text-right">
+<span class="text-label-sm font-label-sm text-on-surface-variant block">Suggested</span>
+<span class="text-label-md font-label-md font-semibold text-primary-container" id="fb-suggestion">it often encourages</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3-Step Feature Bento Grid -->
+<section class="py-20 bg-surface-container-low/40 border-y border-outline-variant/50" id="features">
+<div class="max-w-7xl mx-auto px-6">
+<div class="max-w-2xl mb-12 space-y-3">
+<span class="text-label-sm font-label-sm text-primary-container uppercase tracking-wider">Workflow</span>
+<h2 class="text-headline-md font-headline-md text-on-surface lg:text-headline-lg lg:font-headline-lg">
+            From rough draft to Band 8.5+ clarity
+          </h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+            Three focused steps designed to mirror how official IELTS examiners evaluate your writing.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 p-6 card-resting hover:border-outline transition-all duration-150 flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-primary-container text-label-sm font-label-sm">Step 01</span>
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">edit_square</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">1. Write or Paste Essay</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                Compose directly in our distraction-free editorial workspace or paste any IELTS Task 1 or Task 2 prompt and response.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/40 flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+<span>Auto word-count &amp; timer</span>
+<span class="text-primary-container font-semibold">Instant</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 p-6 card-resting hover:border-outline transition-all duration-150 flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/60 text-on-error-container text-label-sm font-label-sm">Step 02</span>
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">analytics</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">2. Instant Examiner-Grade Diagnostics</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                Get calibrated Band scores across all four official criteria with inline highlights pinpointing grammar slips and coherence gaps.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/40 flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+<span>4-Criteria Rubric</span>
+<span class="text-primary-container font-semibold">99.2% Aligned</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 p-6 card-resting hover:border-outline transition-all duration-150 flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/60 text-on-secondary-container text-label-sm font-label-sm">Step 03</span>
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">auto_awesome</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">3. Upgrade to Band 8.5+ Vocabulary</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                Transform repetitive phrasing into precise academic collocations and complex sentence structures without losing your natural voice.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/40 flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+<span>Lexical &amp; Cohesion</span>
+<span class="text-secondary font-semibold">+1.5 Band Avg</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Comparison Section -->
+<section class="py-20 lg:py-24" id="pricing">
+<div class="max-w-5xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+<span class="text-label-sm font-label-sm text-primary-container uppercase tracking-wider">Pricing</span>
+<h2 class="text-headline-md font-headline-md text-on-surface lg:text-headline-lg lg:font-headline-lg">
+            Simple, transparent plans
+          </h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+            Start grading essays for free. Upgrade when you are ready for unlimited examiner-grade rewrites.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+<!-- Free Plan -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/80 p-8 card-resting flex flex-col justify-between">
+<div class="space-y-6">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Free</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Essential diagnostics for casual practice.</p>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-lg font-headline-lg text-on-surface">$0</span>
+<span class="text-body-md font-body-md text-on-surface-variant">/ month</span>
+</div>
+<ul class="space-y-3.5 pt-2 border-t border-outline-variant/50">
+<li class="flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">check</span>
+<span>3 AI essay gradings per month</span>
+</li>
+<li class="flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">check</span>
+<span>Overall &amp; 4-criteria Band score</span>
+</li>
+<li class="flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">check</span>
+<span>Inline grammar &amp; spelling highlights</span>
+</li>
+</ul>
+</div>
+<a class="mt-8 w-full inline-flex justify-center items-center py-2.5 px-4 rounded-lg border border-outline-variant text-label-lg font-label-lg font-semibold text-on-surface hover:bg-surface-container-low transition-colors duration-150" href="#studio">
+              Get Started Free
+            </a>
+</div>
+<!-- Pro Plan -->
+<div class="bg-surface-container-lowest rounded-2xl border-2 border-primary-container p-8 card-elevated flex flex-col justify-between relative">
+<div class="space-y-6">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Pro</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm">Most Popular</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Unlimited feedback &amp; Band 8.5+ upgrades.</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant/70 text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary-container">qr_code_2</span>
+                  VietQR
+                </span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-headline-lg font-headline-lg text-on-surface">$12</span>
+<span class="text-body-md font-body-md text-on-surface-variant">/ month</span>
+</div>
+<ul class="space-y-3.5 pt-2 border-t border-outline-variant/50">
+<li class="flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary-container">check</span>
+<span>Unlimited Task 1 &amp; Task 2 gradings</span>
+</li>
+<li class="flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary-container">check</span>
+<span>Band 8.5+ lexical &amp; sentence rewrites</span>
+</li>
+<li class="flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary-container">check</span>
+<span>Progress analytics &amp; essay history</span>
+</li>
+<li class="flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary-container">check</span>
+<span>Instant VietQR &amp; card checkout</span>
+</li>
+</ul>
+</div>
+<a class="mt-8 w-full inline-flex justify-center items-center py-2.5 px-4 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg font-semibold hover:bg-primary active:scale-[0.98] transition-all duration-150 shadow-sm" href="#studio">
+              Upgrade to Pro
+            </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 py-8 max-w-7xl mx-auto gap-4">
+<div class="flex items-center gap-3">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">BandCraft AI</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">© 2025 BandCraft AI. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#features">Features</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#pricing">Pricing</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">IELTS Rubric</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">Privacy Policy</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+    const feedbackData = {
+      grammar: {
+        badge: 'Grammar · Subject-Verb Agreement',
+        badgeClass: 'px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container',
+        explanation: 'Singular subject <span class="font-semibold text-on-surface">"it"</span> requires the third-person singular verb <span class="font-semibold text-secondary">"encourages"</span>.',
+        suggestion: 'it often encourages'
+      },
+      vocab: {
+        badge: 'Vocabulary · Lexical Precision',
+        badgeClass: 'px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant',
+        explanation: 'Replace informal phrasing <span class="font-semibold text-on-surface">"making better"</span> with a formal academic verb for Band 8.0+ Lexical Resource.',
+        suggestion: 'modernizing'
+      },
+      upgrade: {
+        badge: 'Band 8.0+ Upgrade · Collocation',
+        badgeClass: 'px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container',
+        explanation: 'Strong academic collocation! <span class="font-semibold text-on-surface">"Substantially mitigate"</span> demonstrates precise C1/C2 lexical control.',
+        suggestion: 'Keep as written'
+      }
+    };
+
+    function selectFeedback(type) {
+      const data = feedbackData[type];
+      if (!data) return;
+
+      document.querySelectorAll('#hl-grammar, #hl-vocab, #hl-upgrade').forEach(el => {
+        el.classList.remove('active-hl');
+      });
+      document.getElementById('hl-' + type).classList.add('active-hl');
+
+      const badgeEl = document.getElementById('fb-badge');
+      badgeEl.className = data.badgeClass;
+      badgeEl.textContent = data.badge;
+
+      document.getElementById('fb-explanation').innerHTML = data.explanation;
+      document.getElementById('fb-suggestion').textContent = data.suggestion;
+    }
+  </script>
+</body></html>

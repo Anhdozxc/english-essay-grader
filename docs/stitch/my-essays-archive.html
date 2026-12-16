@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Essays — BandCraft AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e2e7ff",
+            "on-surface": "#131b2e",
+            "on-secondary-fixed": "#002113",
+            "surface-container": "#eaedff",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#eef0ff",
+            "tertiary-container": "#885500",
+            "surface-container-highest": "#dae2fd",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#464555",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-low": "#f2f3ff",
+            "tertiary": "#684000",
+            "surface-variant": "#dae2fd",
+            "secondary": "#006c49",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-bright": "#faf8ff",
+            "on-secondary-container": "#00714d",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#005236",
+            "on-background": "#131b2e",
+            "error": "#ba1a1a",
+            "on-primary-container": "#dad7ff",
+            "inverse-primary": "#c3c0ff",
+            "secondary-fixed": "#6ffbbe",
+            "secondary-container": "#6cf8bb",
+            "outline-variant": "#c7c4d8",
+            "on-tertiary-container": "#ffd4a4",
+            "primary-fixed": "#e2dfff",
+            "background": "#faf8ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-container": "#4f46e5",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface": "#faf8ff",
+            "on-tertiary-fixed": "#2a1700",
+            "outline": "#777587",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffddb8",
+            "primary": "#3525cd",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-dim": "#d2d9f4",
+            "inverse-surface": "#283044",
+            "on-primary-fixed": "#0f0069"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "essay-reading": ["Newsreader"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "essay-reading": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Mobile Top Header -->
+<header class="md:hidden flex items-center justify-between px-4 py-3 bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">BandCraft AI</span>
+</div>
+<button aria-label="Toggle navigation" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Left SideNavBar (Shared Component) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 px-4 py-6 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline sticky top-0 shrink-0 z-40" id="sidebar">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="BandCraft AI user avatar" class="w-9 h-9 rounded-lg object-cover border border-outline-variant shrink-0" data-alt="Minimalist geometric avatar icon for BandCraft AI workspace, featuring an abstract indigo and white editorial monogram on a clean light-mode background with soft ambient studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZPeSCM1oCWv2Hv-7-RTGYkjPGV3Z-9P5b5KnOWnIeAF2bD9G08O0tOYnC_CsFluOiDLhhUTj8-8c7jf7pY6nag7yYuzNvDyExhZ0qSvrAJ5asptvY53bQoiEluvfV9_S73Fi386K1sZiieJQ0D3FvMsqx4HRrbP03wpCVL8ozDdPxsCHChQ_sLstlMwLPBF3FTGoiVV5KlI5vyd1RAoFOkj9UpGbbRkc4Qi2ZiL4k"/>
+<div class="flex flex-col min-w-0">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface truncate">BandCraft AI</span>
+<span class="text-label-md font-label-md text-on-surface-variant truncate">IELTS Academic Workspace</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg py-2.5 px-4 rounded-lg transition-all duration-150 active:scale-[0.98] shadow-sm" onclick="showToast('Opening Writing Studio for a new essay...')" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Essay</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span>Writing Studio</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold bg-surface-container-low dark:bg-surface-variant rounded-lg transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<span>My Essays</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span>Help &amp; Rubric</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 px-4 py-6 md:px-8 md:py-8 max-w-6xl mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md text-on-surface">My Essays</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Review past IELTS Task 1 &amp; Task 2 submissions, track band score progression, and export graded reports.</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-lowest border border-outline-variant px-3 py-1.5 rounded-full self-start sm:self-auto">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="tabular-nums" id="essay-count-label">6 essays archived</span>
+</div>
+</div>
+<!-- Filter & Search Bar -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center gap-3 mb-6">
+<!-- Search by Title -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="search-input" placeholder="Search essays by prompt title..." type="text"/>
+</div>
+<!-- Filter by Band Score Range -->
+<div class="flex items-center gap-3">
+<div class="relative min-w-[175px]">
+<select aria-label="Filter by Band score range" class="w-full appearance-none pl-3 pr-9 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all cursor-pointer" id="band-filter">
+<option value="all">All Band Scores</option>
+<option value="8plus">Band 8.0+</option>
+<option value="7to75">Band 7.0 – 7.5</option>
+<option value="below7">Below Band 7.0</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Sort Dropdown -->
+<div class="relative min-w-[170px]">
+<select aria-label="Sort essays" class="w-full appearance-none pl-3 pr-9 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all cursor-pointer" id="sort-select">
+<option value="newest">Sort: Newest</option>
+<option value="highest">Sort: Highest Score</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">sort</span>
+</div>
+</div>
+</div>
+<!-- Essays Table / List Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.03)] overflow-hidden">
+<!-- Desktop Table Header -->
+<div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3.5 bg-surface-container-low/60 border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-5">Prompt Title</div>
+<div class="col-span-2">Band Score</div>
+<div class="col-span-1 text-right">Words</div>
+<div class="col-span-2">Date</div>
+<div class="col-span-2 text-right">Actions</div>
+</div>
+<!-- Essay Rows Container -->
+<div class="divide-y divide-outline-variant/50" id="essays-list">
+<!-- Populated by JS -->
+</div>
+<!-- Empty State -->
+<div class="hidden py-16 px-6 text-center" id="empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center mx-auto mb-3">
+<span class="material-symbols-outlined text-[24px]">search_off</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">No matching essays found</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Try adjusting your search query or Band score filter.</p>
+</div>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-lg shadow-lg font-body-sm text-body-sm transition-all duration-200" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed-dim">check_circle</span>
+<span id="toast-message">Action completed</span>
+</div>
+<script>
+    const essaysData = [
+      {
+        id: 1,
+        title: "Remote work and urban sustainability: Should governments incentivize decentralized offices?",
+        task: "Task 2 • Opinion",
+        version: "v3",
+        band: 8.0,
+        delta: "+1.0",
+        words: 312,
+        date: "May 14, 2025",
+        timestamp: 20250514
+      },
+      {
+        id: 2,
+        title: "Global renewable energy investment trends across four regions (2015–2024)",
+        task: "Task 1 • Line Graph",
+        version: "v2",
+        band: 7.5,
+        delta: "+0.5",
+        words: 184,
+        date: "May 11, 2025",
+        timestamp: 20250511
+      },
+      {
+        id: 3,
+        title: "Artificial intelligence in secondary education: Benefits vs. critical thinking risks",
+        task: "Task 2 • Discussion",
+        version: "v4",
+        band: 8.5,
+        delta: "+1.5",
+        words: 328,
+        date: "May 06, 2025",
+        timestamp: 20250506
+      },
+      {
+        id: 4,
+        title: "Public transport subsidies vs. congestion pricing in metropolitan centers",
+        task: "Task 2 • Advantages",
+        version: "v2",
+        band: 7.0,
+        delta: "+0.5",
+        words: 289,
+        date: "Apr 29, 2025",
+        timestamp: 20250429
+      },
+      {
+        id: 5,
+        title: "Water consumption breakdown by agricultural and industrial sectors in 2020",
+        task: "Task 1 • Pie Chart",
+        version: "v1",
+        band: 6.5,
+        delta: null,
+        words: 171,
+        date: "Apr 22, 2025",
+        timestamp: 20250422
+      },
+      {
+        id: 6,
+        title: "Preserving minority languages in an increasingly globalized digital economy",
+        task: "Task 2 • Two-Part",
+        version: "v3",
+        band: 7.5,
+        delta: "+1.0",
+        words: 304,
+        date: "Apr 15, 2025",
+        timestamp: 20250415
+      }
+    ];
+
+    const listEl = document.getElementById('essays-list');
+    const emptyEl = document.getElementById('empty-state');
+    const countLabel = document.getElementById('essay-count-label');
+    const searchInput = document.getElementById('search-input');
+    const bandFilter = document.getElementById('band-filter');
+    const sortSelect = document.getElementById('sort-select');
+
+    function renderEssays() {
+      const query = searchInput.value.trim().toLowerCase();
+      const bandRange = bandFilter.value;
+      const sortBy = sortSelect.value;
+
+      let filtered = essaysData.filter(item => {
+        const matchesQuery = item.title.toLowerCase().includes(query) || item.task.toLowerCase().includes(query);
+        let matchesBand = true;
+        if (bandRange === '8plus') matchesBand = item.band >= 8.0;
+        else if (bandRange === '7to75') matchesBand = item.band >= 7.0 && item.band <= 7.5;
+        else if (bandRange === 'below7') matchesBand = item.band < 7.0;
+        return matchesQuery && matchesBand;
+      });
+
+      if (sortBy === 'newest') {
+        filtered.sort((a, b) => b.timestamp - a.timestamp);
+      } else if (sortBy === 'highest') {
+        filtered.sort((a, b) => b.band - a.band || b.timestamp - a.timestamp);
+      }
+
+      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'essay' : 'essays'} archived`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map(essay => `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 px-6 py-4 items-center hover:bg-surface-container-low/40 transition-colors duration-150">
+          <!-- Prompt Title & Version -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="flex items-start gap-2.5">
+              <a href="#" onclick="event.preventDefault(); showToast('Opening feedback for ${essay.version}...')" class="font-body-md text-body-md font-semibold text-on-surface hover:text-primary transition-colors line-clamp-2">
+                ${essay.title}
+              </a>
+              <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+                ${essay.version}
+              </span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${essay.task}</p>
+          </div>
+
+          <!-- Band Score Pill & Improvement Delta -->
+          <div class="lg:col-span-2 flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-md text-label-md font-semibold bg-surface-container-low text-on-surface border border-outline-variant tabular-nums">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+              Band ${essay.band.toFixed(1)}
+            </span>
+            ${essay.delta ? `
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container/40 text-on-secondary-container tabular-nums">
+                ${essay.delta}
+              </span>
+            ` : ''}
+          </div>
+
+          <!-- Word Count -->
+          <div class="lg:col-span-1 lg:text-right font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+            <span class="lg:hidden font-medium text-on-surface">Words: </span>${essay.words}
+          </div>
+
+          <!-- Date -->
+          <div class="lg:col-span-2 font-body-sm text-body-sm text-on-surface-variant">
+            <span class="lg:hidden font-medium text-on-surface">Submitted: </span>${essay.date}
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="lg:col-span-2 flex items-center lg:justify-end gap-1.5 pt-2 lg:pt-0">
+            <button type="button" onclick="showToast('Viewing AI feedback for ${essay.version}')" class="px-2.5 py-1.5 rounded-lg font-label-md text-label-md text-primary bg-primary-fixed/50 hover:bg-primary-fixed transition-colors">
+              View Feedback
+            </button>
+            <button type="button" onclick="showToast('Opening ${essay.version} in Writing Studio...')" class="px-2.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors">
+              Revise
+            </button>
+            <button type="button" onclick="showToast('Exporting Band ${essay.band.toFixed(1)} report as PDF...')" title="Export PDF" aria-label="Export PDF" class="p-1.5 rounded-lg text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px] block">picture_as_pdf</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Toast helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Mobile sidebar toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('fixed');
+      sidebar.classList.toggle('inset-y-0');
+      sidebar.classList.toggle('left-0');
+    });
+
+    searchInput.addEventListener('input', renderEssays);
+    bandFilter.addEventListener('change', renderEssays);
+    sortSelect.addEventListener('change', renderEssays);
+
+    renderEssays();
+  </script>
+</body></html>

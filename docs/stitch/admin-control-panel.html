@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BandCraft AI — Admin Control Panel</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e2e7ff",
+            "on-surface": "#131b2e",
+            "on-secondary-fixed": "#002113",
+            "surface-container": "#eaedff",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#eef0ff",
+            "tertiary-container": "#885500",
+            "surface-container-highest": "#dae2fd",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#464555",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-low": "#f2f3ff",
+            "tertiary": "#684000",
+            "surface-variant": "#dae2fd",
+            "secondary": "#006c49",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-bright": "#faf8ff",
+            "on-secondary-container": "#00714d",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#005236",
+            "on-background": "#131b2e",
+            "error": "#ba1a1a",
+            "on-primary-container": "#dad7ff",
+            "inverse-primary": "#c3c0ff",
+            "secondary-fixed": "#6ffbbe",
+            "secondary-container": "#6cf8bb",
+            "outline-variant": "#c7c4d8",
+            "on-tertiary-container": "#ffd4a4",
+            "primary-fixed": "#e2dfff",
+            "background": "#faf8ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-container": "#4f46e5",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface": "#faf8ff",
+            "on-tertiary-fixed": "#2a1700",
+            "outline": "#777587",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffddb8",
+            "primary": "#3525cd",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-dim": "#d2d9f4",
+            "inverse-surface": "#283044",
+            "on-primary-fixed": "#0f0069"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "essay-reading": ["Newsreader"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "essay-reading": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Left SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 px-4 py-6 sticky top-0 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface leading-tight">BandCraft AI</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">IELTS Academic Workspace</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<a class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Essay</span>
+</a>
+<!-- Navigation Tabs -->
+<nav aria-label="Sidebar Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span>Writing Studio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span>My Essays</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold bg-surface-container-low dark:bg-surface-variant transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab & Admin Avatar -->
+<div class="flex flex-col gap-3 pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span>Help &amp; Rubric</span>
+</a>
+<div class="flex items-center gap-3 px-2 py-1.5">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Minimalist editorial portrait of a calm academic administrator in a bright, modern workspace with soft white lighting, clean indigo and slate tones, representing BandCraft AI's analytical and trustworthy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAylX-JXP0f0XFvdg2Cdi2d-mODs7AV-KKTVG739XpU3Perup5TsSkftsvI5BSo8h3ZiZAqr15jg7sNvjlHbUvRkRZS73JRmw8PXrkNTOl-nl6dk_QUt-3XL0tYt_0Y8213Eqfz1mkndwjRHtnWXXHqlg24VZRd5aPrHE0Xsj6i5TK18h2B3ohtE1bOebyRh4BL-wOu95uW1JtNLPSVik-qvR9cab7SsvLuPsNsIyUy"/>
+<div class="flex flex-col min-w-0">
+<span class="text-label-md font-label-md text-on-surface truncate">Elena Vance</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant truncate">Super Admin</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Mobile Header -->
+<header class="md:hidden flex items-center justify-between px-4 py-3 bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">BandCraft AI</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm">Admin</span>
+</header>
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-7xl w-full mx-auto flex flex-col gap-space-lg">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md text-on-surface">Admin Control Panel</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">/admin</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Monitor platform telemetry, manage user access, and curate the IELTS prompt bank.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container/40 text-secondary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Gemini 2.5 Pro Online
+            </span>
+</div>
+</div>
+<!-- Top Row: 4 KPI Cards -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- KPI 1: Total Users -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Users</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">14,820</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm">
+                +12.4%
+              </span>
+</div>
+</div>
+<!-- KPI 2: Essays Graded Today -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Essays Graded Today</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">1,294</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm">
+                +8.1%
+              </span>
+</div>
+</div>
+<!-- KPI 3: Estimated Gemini API Cost -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Estimated Gemini API Cost</span>
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed/50 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">$42.68</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm">
+                Today
+              </span>
+</div>
+</div>
+<!-- KPI 4: Active Pro Users -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Pro Users</span>
+<span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">3,412</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm">
+                23.0% conv
+              </span>
+</div>
+</div>
+</section>
+<!-- Tabbed Workspace -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-2xl card-shadow overflow-hidden flex flex-col">
+<!-- Tab Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-space-lg pt-4 border-b border-outline-variant">
+<div aria-label="Admin Workspace Tabs" class="flex items-center gap-6" role="tablist">
+<button aria-selected="true" class="pb-3.5 font-label-lg text-label-lg text-primary border-b-2 border-primary-container transition-colors flex items-center gap-2" id="tab-users" onclick="switchTab('users')" role="tab">
+<span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+<span>User Management</span>
+</button>
+<button aria-selected="false" class="pb-3.5 font-label-lg text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors flex items-center gap-2" id="tab-prompts" onclick="switchTab('prompts')" role="tab">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span>Prompt Bank CRUD</span>
+</button>
+</div>
+</div>
+<!-- TAB 1: User Management -->
+<div aria-labelledby="tab-users" class="p-space-lg flex flex-col gap-5" id="panel-users" role="tabpanel">
+<!-- Toolbar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="relative w-full sm:max-w-sm">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="user-search" oninput="filterUsers()" placeholder="Search by name or email..." type="text"/>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span id="user-count-label">Showing 5 users</span>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto border border-outline-variant rounded-xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 border-b border-outline-variant">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">User</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">Role</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant text-right">Access Control</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60" id="user-table-body">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- TAB 2: Prompt Bank CRUD -->
+<div aria-labelledby="tab-prompts" class="hidden p-space-lg flex flex-col gap-5" id="panel-prompts" role="tabpanel">
+<!-- Toolbar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">IELTS Writing Prompt Bank</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Add, edit, or remove official Task 1 &amp; Task 2 prompts available in the Writing Studio.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all active:scale-[0.98] shrink-0" onclick="openPromptModal()">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Prompt</span>
+</button>
+</div>
+<!-- Prompt Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="prompt-list">
+<!-- Populated by JS -->
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Add / Edit Prompt Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-[2px] p-4" id="prompt-modal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl w-full max-w-lg p-space-lg card-shadow flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-title">Add Writing Prompt</h3>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" onclick="closePromptModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4" id="prompt-form" onsubmit="savePrompt(event)">
+<input id="prompt-id" type="hidden"/>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="prompt-task">Task Type</label>
+<select class="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="prompt-task">
+<option value="Task 2">Task 2 (Essay)</option>
+<option value="Task 1">Task 1 (Academic)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="prompt-category">Topic Category</label>
+<input class="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="prompt-category" placeholder="e.g., Technology &amp; Society" required="" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="prompt-text">Prompt Statement</label>
+<textarea class="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-essay-reading text-body-md text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="prompt-text" placeholder="Enter the full IELTS writing prompt..." required="" rows="4"></textarea>
+</div>
+<div class="flex items-center justify-end gap-2.5 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" onclick="closePromptModal()" type="button">Cancel</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors" type="submit">Save Prompt</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    // Initial Mock Data
+    let users = [
+      { id: 1, name: "Marcus Chen", email: "marcus.chen@imperial.ac.uk", role: "Pro", status: "Active" },
+      { id: 2, name: "Sofia Lindqvist", email: "sofia.l@stockholm-edu.se", role: "Pro", status: "Active" },
+      { id: 3, name: "Aarav Patel", email: "aarav.patel99@gmail.com", role: "Free", status: "Active" },
+      { id: 4, name: "Elena Vance", email: "elena@bandcraft.ai", role: "Admin", status: "Active" },
+      { id: 5, name: "Liam O'Connor", email: "liam.oconnor@dublinmail.ie", role: "Free", status: "Locked" }
+    ];
+
+    let prompts = [
+      {
+        id: 101,
+        task: "Task 2",
+        category: "Technology & Education",
+        text: "Some people believe that artificial intelligence will eventually replace human teachers in classrooms. To what extent do you agree or disagree with this opinion?"
+      },
+      {
+        id: 102,
+        task: "Task 2",
+        category: "Environment",
+        text: "Many governments argue that economic growth must be prioritized over environmental protection. Discuss both views and give your own opinion."
+      },
+      {
+        id: 103,
+        task: "Task 1",
+        category: "Data & Demographics",
+        text: "The line graph illustrates the proportion of urban populations across four Southeast Asian countries between 1980 and 2020, with projections to 2040."
+      }
+    ];
+
+    // Tab Switching
+    function switchTab(tab) {
+      const isUsers = tab === 'users';
+      document.getElementById('panel-users').classList.toggle('hidden', !isUsers);
+      document.getElementById('panel-prompts').classList.toggle('hidden', isUsers);
+
+      const tabUsers = document.getElementById('tab-users');
+      const tabPrompts = document.getElementById('tab-prompts');
+
+      if (isUsers) {
+        tabUsers.className = "pb-3.5 font-label-lg text-label-lg text-primary border-b-2 border-primary-container transition-colors flex items-center gap-2";
+        tabPrompts.className = "pb-3.5 font-label-lg text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors flex items-center gap-2";
+      } else {
+        tabPrompts.className = "pb-3.5 font-label-lg text-label-lg text-primary border-b-2 border-primary-container transition-colors flex items-center gap-2";
+        tabUsers.className = "pb-3.5 font-label-lg text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors flex items-center gap-2";
+      }
+    }
+
+    // User Management Rendering & Filtering
+    function renderUsers(filteredList) {
+      const tbody = document.getElementById('user-table-body');
+      const countLabel = document.getElementById('user-count-label');
+      countLabel.textContent = `Showing ${filteredList.length} user${filteredList.length === 1 ? '' : 's'}`;
+
+      if (filteredList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-8 text-center font-body-md text-body-md text-on-surface-variant">
+              No users match your search query.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filteredList.map(user => {
+        const roleBadgeClass =
+          user.role === 'Admin' ? 'bg-primary-fixed text-on-primary-fixed-variant' :
+          user.role === 'Pro' ? 'bg-secondary-container/40 text-secondary' :
+          'bg-surface-container-low text-on-surface-variant';
+
+        const isLocked = user.status === 'Locked';
+        const statusPillClass = isLocked
+          ? 'bg-error-container/60 text-error'
+          : 'bg-secondary-container/40 text-secondary';
+
+        return `
+          <tr class="hover:bg-surface-container-low/40 transition-colors">
+            <td class="py-3.5 px-4">
+              <div class="flex flex-col">
+                <span class="font-label-lg text-label-lg text-on-surface">${user.name}</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">${user.email}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${roleBadgeClass}">
+                ${user.role}
+              </span>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${statusPillClass}">
+                <span class="w-1.5 h-1.5 rounded-full ${isLocked ? 'bg-error' : 'bg-secondary'}"></span>
+                ${user.status}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <button onclick="toggleUserLock(${user.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[16px]">${isLocked ? 'lock_open' : 'lock'}</span>
+                <span>${isLocked ? 'Unlock' : 'Lock'}</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterUsers() {
+      const query = document.getElementById('user-search').value.toLowerCase().trim();
+      const filtered = users.filter(u =>
+        u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query)
+      );
+      renderUsers(filtered);
+    }
+
+    function toggleUserLock(id) {
+      users = users.map(u => {
+        if (u.id === id) {
+          return { ...u, status: u.status === 'Active' ? 'Locked' : 'Active' };
+        }
+        return u;
+      });
+      filterUsers();
+    }
+
+    // Prompt Bank CRUD
+    function renderPrompts() {
+      const container = document.getElementById('prompt-list');
+      if (prompts.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-10 text-center border border-dashed border-outline-variant rounded-xl text-on-surface-variant font-body-md text-body-md">
+            No writing prompts in the bank. Click "Add Prompt" to create one.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = prompts.map(p => `
+        <div class="border border-outline-variant rounded-xl p-4 bg-surface-container-lowest flex flex-col justify-between gap-3 hover:border-outline transition-colors">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">${p.task}</span>
+                <span class="font-label-md text-label-md text-on-surface-variant">${p.category}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="openPromptModal(${p.id})" title="Edit prompt" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button onclick="deletePrompt(${p.id})" title="Delete prompt" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container/50 hover:text-error transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+            <p class="font-essay-reading text-body-md text-on-surface leading-relaxed">${p.text}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPromptModal(id = null) {
+      const modal = document.getElementById('prompt-modal');
+      const title = document.getElementById('modal-title');
+      const idInput = document.getElementById('prompt-id');
+      const taskInput = document.getElementById('prompt-task');
+      const catInput = document.getElementById('prompt-category');
+      const textInput = document.getElementById('prompt-text');
+
+      if (id) {
+        const prompt = prompts.find(p => p.id === id);
+        title.textContent = 'Edit Writing Prompt';
+        idInput.value = prompt.id;
+        taskInput.value = prompt.task;
+        catInput.value = prompt.category;
+        textInput.value = prompt.text;
+      } else {
+        title.textContent = 'Add Writing Prompt';
+        idInput.value = '';
+        taskInput.value = 'Task 2';
+        catInput.value = '';
+        textInput.value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closePromptModal() {
+      document.getElementById('prompt-modal').classList.add('hidden');
+    }
+
+    function savePrompt(event) {
+      event.preventDefault();
+      const id = document.getElementById('prompt-id').value;
+      const task = document.getElementById('prompt-task').value;
+      const category = document.getElementById('prompt-category').value.trim();
+      const text = document.getElementById('prompt-text').value.trim();
+
+      if (id) {
+        prompts = prompts.map(p => p.id === Number(id) ? { ...p, task, category, text } : p);
+      } else {
+        prompts.unshift({ id: Date.now(), task, category, text });
+      }
+      closePromptModal();
+      renderPrompts();
+    }
+
+    function deletePrompt(id) {
+      prompts = prompts.filter(p => p.id !== id);
+      renderPrompts();
+    }
+
+    // Initialize
+    renderUsers(users);
+    renderPrompts();
+  </script>
+</body></html>

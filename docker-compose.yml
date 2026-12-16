@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bandcraft-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bandcraft_db}
+      POSTGRES_USER: ${POSTGRES_USER:-bandcraft}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bandcraft_local_dev}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - bandcraft_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bandcraft} -d ${POSTGRES_DB:-bandcraft_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bandcraft_pgdata:
+    name: bandcraft_pgdata

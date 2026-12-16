@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BandCraft AI — Sign In</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e2e7ff",
+            "on-surface": "#131b2e",
+            "on-secondary-fixed": "#002113",
+            "surface-container": "#eaedff",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#eef0ff",
+            "tertiary-container": "#885500",
+            "surface-container-highest": "#dae2fd",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#464555",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-low": "#f2f3ff",
+            "tertiary": "#684000",
+            "surface-variant": "#dae2fd",
+            "secondary": "#006c49",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-bright": "#faf8ff",
+            "on-secondary-container": "#00714d",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#005236",
+            "on-background": "#131b2e",
+            "error": "#ba1a1a",
+            "on-primary-container": "#dad7ff",
+            "inverse-primary": "#c3c0ff",
+            "secondary-fixed": "#6ffbbe",
+            "secondary-container": "#6cf8bb",
+            "outline-variant": "#c7c4d8",
+            "on-tertiary-container": "#ffd4a4",
+            "primary-fixed": "#e2dfff",
+            "background": "#faf8ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-container": "#4f46e5",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface": "#faf8ff",
+            "on-tertiary-fixed": "#2a1700",
+            "outline": "#777587",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffddb8",
+            "primary": "#3525cd",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-dim": "#d2d9f4",
+            "inverse-surface": "#283044",
+            "on-primary-fixed": "#0f0069"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "essay-reading": ["Newsreader"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "essay-reading": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .card-shadow {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .inspector-shadow {
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen max-w-7xl w-full mx-auto px-6 py-8 lg:py-12 gap-8 lg:gap-12 items-center">
+<!-- Left Column: Editorial Branding & Graded Essay Preview -->
+<section class="lg:col-span-6 flex flex-col justify-between space-y-8 lg:pr-6">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">BandCraft AI</span>
+</div>
+<!-- Editorial Quote & Value Prop -->
+<div class="space-y-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-on-surface">
+          Precision feedback for academic writing mastery.
+        </h1>
+<blockquote class="font-essay-reading text-essay-reading italic text-on-surface-variant border-l-2 border-primary-container pl-4">
+          “Clarity of thought is forged in revision. BandCraft AI transforms every draft into a structured dialogue with IELTS examiner standards.”
+        </blockquote>
+</div>
+<!-- Mini Preview Card: Band 7.5 Graded Essay Snippet -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 card-shadow space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant/50 pb-3">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Task 2 Preview</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Urbanization &amp; Infrastructure</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm tabular-nums">Band 7.5</span>
+</div>
+</div>
+<p class="font-essay-reading text-essay-reading text-on-surface leading-relaxed">
+          While rapid urbanization 
+          <span class="bg-error-container/50 border-b-2 border-error px-1 rounded-sm cursor-pointer" title="Grammar: Subject-verb agreement">have created</span> 
+          unprecedented economic opportunities, it has simultaneously 
+          <span class="bg-secondary-container/40 border-b-2 border-secondary px-1 rounded-sm cursor-pointer" title="Band 8.0+ Upgrade: Strong academic collocation">exacerbated systemic strain</span> 
+          on municipal transit networks.
+        </p>
+<!-- Micro-Feedback Badges -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container/60 text-on-error-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">error</span>
+            Grammar: "has created"
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">trending_up</span>
+            Band 8.0+ Lexical Resource
+          </span>
+</div>
+</div>
+</section>
+<!-- Right Column: Elevated Authentication Card -->
+<section class="lg:col-span-6 flex justify-center lg:justify-end">
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8 inspector-shadow space-y-6">
+<!-- Tab Toggle (Sign In / Create Account) -->
+<div class="grid grid-cols-2 p-1 bg-surface-container-low rounded-lg border border-outline-variant/60" role="tablist">
+<button aria-selected="true" class="py-2 px-3 rounded-md font-label-lg text-label-lg bg-surface-container-lowest text-on-surface shadow-sm transition-all duration-150" id="tab-signin" role="tab" type="button">
+            Sign In
+          </button>
+<button aria-selected="false" class="py-2 px-3 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-150" id="tab-signup" role="tab" type="button">
+            Create Account
+          </button>
+</div>
+<!-- Form Header -->
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="auth-heading">
+            Welcome back
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant" id="auth-subtext">
+            Enter your credentials to access your writing workspace.
+          </p>
+</div>
+<!-- Google OAuth Secondary Button -->
+<button class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-150" type="button">
+<svg aria-hidden="true" class="w-4 h-4" viewbox="0 0 24 24">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" fill="#34A853"></path>
+<path d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" fill="#EA4335"></path>
+</svg>
+          Continue with Google
+        </button>
+<!-- Divider -->
+<div class="relative flex items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-3 font-label-md text-label-md text-on-surface-variant">or</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Auth Form -->
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<!-- Full Name (Hidden on Sign In, Visible on Create Account) -->
+<div class="space-y-1.5 hidden" id="fullname-field">
+<label class="block font-label-md text-label-md text-on-surface" for="fullname">
+              Full Name
+            </label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all duration-150" id="fullname" name="fullname" placeholder="Elena Rostova" type="text"/>
+</div>
+<!-- Email Input -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="email">
+              Email Address
+            </label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all duration-150" id="email" name="email" placeholder="you@university.edu" required="" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="block font-label-md text-label-md text-on-surface" for="password">
+                Password
+              </label>
+<a class="font-label-md text-label-md text-primary-container hover:text-primary transition-colors" href="#" id="forgot-password-link">
+                Forgot password?
+              </a>
+</div>
+<div class="relative">
+<input class="w-full px-3.5 py-2.5 pr-10 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all duration-150" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center pr-3 text-on-surface-variant hover:text-on-surface" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[18px]" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-[0.99] transition-all duration-150 shadow-sm mt-2" id="submit-btn" type="submit">
+            Sign In to Workspace
+          </button>
+</form>
+<!-- Legal Micro-copy -->
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center pt-1">
+          By continuing, you agree to BandCraft AI’s
+          <a class="text-on-surface underline decoration-outline-variant hover:decoration-primary-container" href="#">Terms</a>
+          and
+          <a class="text-on-surface underline decoration-outline-variant hover:decoration-primary-container" href="#">Privacy Policy</a>.
+        </p>
+</div>
+</section>
+</main>
+<script>
+    const tabSignIn = document.getElementById('tab-signin');
+    const tabSignUp = document.getElementById('tab-signup');
+    const fullNameField = document.getElementById('fullname-field');
+    const forgotPasswordLink = document.getElementById('forgot-password-link');
+    const authHeading = document.getElementById('auth-heading');
+    const authSubtext = document.getElementById('auth-subtext');
+    const submitBtn = document.getElementById('submit-btn');
+
+    function setAuthMode(mode) {
+      const isSignUp = mode === 'signup';
+      
+      if (isSignUp) {
+        tabSignUp.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabSignUp.classList.remove('text-on-surface-variant');
+        tabSignUp.setAttribute('aria-selected', 'true');
+
+        tabSignIn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabSignIn.classList.add('text-on-surface-variant');
+        tabSignIn.setAttribute('aria-selected', 'false');
+
+        fullNameField.classList.remove('hidden');
+        forgotPasswordLink.classList.add('hidden');
+        authHeading.textContent = 'Create your account';
+        authSubtext.textContent = 'Start receiving Band 8.0+ feedback on your essays.';
+        submitBtn.textContent = 'Create Account';
+      } else {
+        tabSignIn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabSignIn.classList.remove('text-on-surface-variant');
+        tabSignIn.setAttribute('aria-selected', 'true');
+
+        tabSignUp.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        tabSignUp.classList.add('text-on-surface-variant');
+        tabSignUp.setAttribute('aria-selected', 'false');
+
+        fullNameField.classList.add('hidden');
+        forgotPasswordLink.classList.remove('hidden');
+        authHeading.textContent = 'Welcome back';
+        authSubtext.textContent = 'Enter your credentials to access your writing workspace.';
+        submitBtn.textContent = 'Sign In to Workspace';
+      }
+    }
+
+    tabSignIn.addEventListener('click', () => setAuthMode('signin'));
+    tabSignUp.addEventListener('click', () => setAuthMode('signup'));
+
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+  </script>
+</body></html>

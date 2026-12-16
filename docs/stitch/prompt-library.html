@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prompt Library — BandCraft AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e2e7ff",
+            "on-surface": "#131b2e",
+            "on-secondary-fixed": "#002113",
+            "surface-container": "#eaedff",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#eef0ff",
+            "tertiary-container": "#885500",
+            "surface-container-highest": "#dae2fd",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#464555",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-low": "#f2f3ff",
+            "tertiary": "#684000",
+            "surface-variant": "#dae2fd",
+            "secondary": "#006c49",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-bright": "#faf8ff",
+            "on-secondary-container": "#00714d",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#005236",
+            "on-background": "#131b2e",
+            "error": "#ba1a1a",
+            "on-primary-container": "#dad7ff",
+            "inverse-primary": "#c3c0ff",
+            "secondary-fixed": "#6ffbbe",
+            "secondary-container": "#6cf8bb",
+            "outline-variant": "#c7c4d8",
+            "on-tertiary-container": "#ffd4a4",
+            "primary-fixed": "#e2dfff",
+            "background": "#faf8ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-container": "#4f46e5",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface": "#faf8ff",
+            "on-tertiary-fixed": "#2a1700",
+            "outline": "#777587",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffddb8",
+            "primary": "#3525cd",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-dim": "#d2d9f4",
+            "inverse-surface": "#283044",
+            "on-primary-fixed": "#0f0069"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "essay-reading": ["Newsreader"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "essay-reading": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .card-ambient {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .card-ambient:hover {
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Left SideNavBar -->
+<aside class="hidden lg:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0" id="sidebar">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="BandCraft AI user avatar" class="w-9 h-9 rounded-lg object-cover border border-outline-variant shrink-0" data-alt="A clean, minimalist geometric avatar icon for BandCraft AI in a soft light-mode editorial workspace, featuring electric indigo and crisp white tones, flat vector aesthetic with subtle depth and modern academic clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS0eV340pKR4BEWZfERIsngzwU9WJoxqqeRvJpS8a87dyvceZ1MjH5Noqv1-KDY6dzL_kyisQbMk0mT74MMCRWX7UDO6pHgKUahFDBcevgrZSs-1N-l5numApqKxl7P3i3N_GNE5g5NOeYqHAjZMTx_UOp6Ox36616PPfKyePlaqtWzU0GZfBTmdICXvsR6pcnGNoTHC1PN2_MdPYqNu69e4lWXD-tuNhG9Knu0f8f"/>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface leading-tight">BandCraft AI</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">IELTS Academic Workspace</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<a class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg shadow-sm hover:bg-primary transition-all duration-150 active:scale-[0.98]" href="#new-essay">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Essay</span>
+</a>
+<!-- Navigation Tabs -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold bg-surface-container-low dark:bg-surface-variant rounded-lg transition-all duration-150 active:scale-[0.98]" href="#writing-studio">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span>Writing Studio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150 active:scale-[0.98]" href="#my-essays">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span>My Essays</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150 active:scale-[0.98]" href="#analytics">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150 active:scale-[0.98]" href="#settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-150 active:scale-[0.98]" href="#help">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span>Help &amp; Rubric</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 bg-surface px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<!-- Mobile Header Bar -->
+<div class="flex lg:hidden items-center justify-between pb-4 border-b border-outline-variant">
+<div class="flex items-center gap-2.5">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">BandCraft AI</span>
+</div>
+<button class="p-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low" id="mobileMenuBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+<!-- Top Bar: Title, Search, Topic Pills, Task Dropdown, + Custom Prompt -->
+<header class="flex flex-col gap-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="text-headline-lg-mobile lg:text-headline-md font-headline-md text-on-surface tracking-tight">Prompt Library</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Curated IELTS Writing Task 2 prompts calibrated for Band 7.0+ and Band 8.0+ practice.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-150 active:scale-[0.98] shadow-sm shrink-0" id="openCustomModalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Custom Prompt</span>
+</button>
+</div>
+<!-- Controls Row: Search, Topic Pills, Task Type Dropdown -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant card-ambient">
+<!-- Search Input -->
+<div class="relative w-full lg:w-80">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="searchInput" placeholder="Search prompts by keyword..." type="text"/>
+</div>
+<!-- Topic Filter Pills -->
+<div aria-label="Topic filters" class="flex flex-wrap items-center gap-2" id="topicPills" role="group">
+<button class="topic-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-all duration-150" data-topic="All" type="button">All</button>
+<button class="topic-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-topic="Education" type="button">Education</button>
+<button class="topic-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-topic="Technology" type="button">Technology</button>
+<button class="topic-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-topic="Environment" type="button">Environment</button>
+<button class="topic-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-topic="Society" type="button">Society</button>
+</div>
+<!-- Task Type Filter Dropdown -->
+<div class="w-full lg:w-52 shrink-0">
+<select aria-label="Filter by Task Type" class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="taskTypeSelect">
+<option value="All">All Task 2 Types</option>
+<option value="Opinion">Opinion (Agree/Disagree)</option>
+<option value="Discussion">Discussion (Both Views)</option>
+<option value="Problem/Solution">Problem / Solution</option>
+<option value="Two-Part">Two-Part Question</option>
+</select>
+</div>
+</div>
+</header>
+<!-- 3-Column Grid of IELTS Writing Task 2 Prompt Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter" id="promptGrid">
+<!-- Card 1 -->
+<article class="prompt-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-ambient hover:border-outline transition-all duration-150" data-task="Opinion" data-topic="Technology">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">Technology</span>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">Band 8.0+</span>
+</div>
+<p class="font-essay-reading text-body-lg text-on-surface leading-relaxed">
+                Artificial intelligence is increasingly replacing human decision-making in healthcare, finance, and law. To what extent do the benefits of this trend outweigh the potential risks to society?
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant/50">
+<span class="text-label-md font-label-md text-on-surface-variant">Opinion · 40 mins</span>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-primary text-label-md font-label-md font-semibold hover:bg-primary-container hover:text-on-primary transition-all duration-150 active:scale-[0.98]" href="#start-writing">
+<span>Start Writing</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="prompt-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-ambient hover:border-outline transition-all duration-150" data-task="Discussion" data-topic="Education">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">Education</span>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Band 7.0+</span>
+</div>
+<p class="font-essay-reading text-body-lg text-on-surface leading-relaxed">
+                Some educators argue that universities should focus primarily on practical career skills, while others believe academic institutions exist to foster broad intellectual inquiry. Discuss both views and give your own opinion.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant/50">
+<span class="text-label-md font-label-md text-on-surface-variant">Discussion · 40 mins</span>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-primary text-label-md font-label-md font-semibold hover:bg-primary-container hover:text-on-primary transition-all duration-150 active:scale-[0.98]" href="#start-writing">
+<span>Start Writing</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="prompt-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-ambient hover:border-outline transition-all duration-150" data-task="Problem/Solution" data-topic="Environment">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">Environment</span>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">Band 8.0+</span>
+</div>
+<p class="font-essay-reading text-body-lg text-on-surface leading-relaxed">
+                Urban air pollution and traffic congestion continue to worsen in major metropolitan areas worldwide. What are the primary causes of this issue, and what practical measures can governments take to address it?
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant/50">
+<span class="text-label-md font-label-md text-on-surface-variant">Problem/Solution · 40 mins</span>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-primary text-label-md font-label-md font-semibold hover:bg-primary-container hover:text-on-primary transition-all duration-150 active:scale-[0.98]" href="#start-writing">
+<span>Start Writing</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="prompt-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-ambient hover:border-outline transition-all duration-150" data-task="Two-Part" data-topic="Society">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Society</span>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Band 7.0+</span>
+</div>
+<p class="font-essay-reading text-body-lg text-on-surface leading-relaxed">
+                In many countries, young adults are delaying marriage and parenthood until their thirties. Why is this demographic shift occurring, and is it a positive or negative development for society?
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant/50">
+<span class="text-label-md font-label-md text-on-surface-variant">Two-Part · 40 mins</span>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-primary text-label-md font-label-md font-semibold hover:bg-primary-container hover:text-on-primary transition-all duration-150 active:scale-[0.98]" href="#start-writing">
+<span>Start Writing</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="prompt-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-ambient hover:border-outline transition-all duration-150" data-task="Opinion" data-topic="Education">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">Education</span>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">Band 8.0+</span>
+</div>
+<p class="font-essay-reading text-body-lg text-on-surface leading-relaxed">
+                Standardized testing remains the primary method for evaluating student performance in secondary schools. Do you agree or disagree that alternative forms of assessment would better serve learners?
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant/50">
+<span class="text-label-md font-label-md text-on-surface-variant">Opinion · 40 mins</span>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-primary text-label-md font-label-md font-semibold hover:bg-primary-container hover:text-on-primary transition-all duration-150 active:scale-[0.98]" href="#start-writing">
+<span>Start Writing</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="prompt-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-ambient hover:border-outline transition-all duration-150" data-task="Discussion" data-topic="Technology">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">Technology</span>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Band 7.0+</span>
+</div>
+<p class="font-essay-reading text-body-lg text-on-surface leading-relaxed">
+                Remote work has become a permanent fixture for many corporations. Some people claim it improves work-life balance, while others warn it erodes team cohesion. Discuss both views and give your opinion.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant/50">
+<span class="text-label-md font-label-md text-on-surface-variant">Discussion · 40 mins</span>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-primary text-label-md font-label-md font-semibold hover:bg-primary-container hover:text-on-primary transition-all duration-150 active:scale-[0.98]" href="#start-writing">
+<span>Start Writing</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+</section>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-16 px-4 text-center bg-surface-container-lowest border border-outline-variant rounded-2xl" id="emptyState">
+<span class="material-symbols-outlined text-[40px] text-on-surface-variant/60 mb-3">search_off</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">No matching prompts found</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1 max-w-md">Try adjusting your topic filter, task type, or search keywords, or create your own custom prompt.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- Custom Prompt Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4" id="customPromptModal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl w-full max-w-lg p-space-lg shadow-xl">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Create Custom Prompt</h2>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" id="closeCustomModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4 mt-4" id="customPromptForm">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1" for="customTopic">Topic</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="customTopic">
+<option value="Education">Education</option>
+<option value="Technology">Technology</option>
+<option value="Environment">Environment</option>
+<option value="Society">Society</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1" for="customTask">Task Type</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="customTask">
+<option value="Opinion">Opinion</option>
+<option value="Discussion">Discussion</option>
+<option value="Problem/Solution">Problem/Solution</option>
+<option value="Two-Part">Two-Part</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1" for="customQuestion">Prompt Question</label>
+<textarea class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="customQuestion" placeholder="Enter your IELTS Writing Task 2 prompt..." required="" rows="4"></textarea>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-label-lg font-label-lg hover:bg-surface-container-low transition-all" id="cancelCustomBtn" type="button">Cancel</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all" type="submit">Add Prompt</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const topicPills = document.querySelectorAll('.topic-pill');
+    const taskTypeSelect = document.getElementById('taskTypeSelect');
+    const promptGrid = document.getElementById('promptGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeTopic = 'All';
+
+    function filterPrompts() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedTask = taskTypeSelect.value;
+      const cards = promptGrid.querySelectorAll('.prompt-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardTopic = card.getAttribute('data-topic');
+        const cardTask = card.getAttribute('data-task');
+        const cardText = card.querySelector('p').textContent.toLowerCase();
+
+        const matchesTopic = activeTopic === 'All' || cardTopic === activeTopic;
+        const matchesTask = selectedTask === 'All' || cardTask === selectedTask;
+        const matchesQuery = !query || cardText.includes(query) || cardTopic.toLowerCase().includes(query);
+
+        if (matchesTopic && matchesTask && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    }
+
+    topicPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeTopic = pill.getAttribute('data-topic');
+        topicPills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary');
+          p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        pill.classList.add('bg-primary-container', 'text-on-primary');
+        filterPrompts();
+      });
+    });
+
+    searchInput.addEventListener('input', filterPrompts);
+    taskTypeSelect.addEventListener('change', filterPrompts);
+
+    // Custom Prompt Modal
+    const modal = document.getElementById('customPromptModal');
+    const openModalBtn = document.getElementById('openCustomModalBtn');
+    const closeModalBtn = document.getElementById('closeCustomModalBtn');
+    const cancelModalBtn = document.getElementById('cancelCustomBtn');
+    const customForm = document.getElementById('customPromptForm');
+
+    function toggleModal(show) {
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    openModalBtn.addEventListener('click', () => toggleModal(true));
+    closeModalBtn.addEventListener('click', () => toggleModal(false));
+    cancelModalBtn.addEventListener('click', () => toggleModal(false));
+
+    customForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const topic = document.getElementById('customTopic').value;
+      const task = document.getElementById('customTask').value;
+      const question = document.getElementById('customQuestion').value.trim();
+      if (!question) return;
+
+      const card = document.createElement('article');
+      card.className = 'prompt-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg card-ambient hover:border-outline transition-all duration-150';
+      card.setAttribute('data-topic', topic);
+      card.setAttribute('data-task', task);
+      card.innerHTML = `
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">${topic}</span>
+            <span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">Custom</span>
+          </div>
+          <p class="font-essay-reading text-body-lg text-on-surface leading-relaxed">${question}</p>
+        </div>
+        <div class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant/50">
+          <span class="text-label-md font-label-md text-on-surface-variant">${task} · 40 mins</span>
+          <a href="#start-writing" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low text-primary text-label-md font-label-md font-semibold hover:bg-primary-container hover:text-on-primary transition-all duration-150 active:scale-[0.98]">
+            <span>Start Writing</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      `;
+      promptGrid.prepend(card);
+      customForm.reset();
+      toggleModal(false);
+      filterPrompts();
+    });
+  </script>
+</body></html>

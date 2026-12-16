@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BandCraft AI — Writing Studio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "secondary": "#006c49",
+            "on-primary-fixed": "#0f0069",
+            "secondary-container": "#6cf8bb",
+            "outline": "#777587",
+            "surface-container-low": "#f2f3ff",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-surface": "#283044",
+            "on-tertiary-container": "#ffd4a4",
+            "on-surface-variant": "#464555",
+            "primary-container": "#4f46e5",
+            "surface-bright": "#faf8ff",
+            "on-primary-container": "#dad7ff",
+            "surface-tint": "#4d44e3",
+            "primary": "#3525cd",
+            "background": "#faf8ff",
+            "outline-variant": "#c7c4d8",
+            "surface": "#faf8ff",
+            "tertiary-fixed": "#ffddb8",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#00714d",
+            "on-tertiary-fixed-variant": "#653e00",
+            "secondary-fixed-dim": "#4edea3",
+            "tertiary": "#684000",
+            "on-secondary-fixed": "#002113",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-primary": "#c3c0ff",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-container-high": "#e2e7ff",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#885500",
+            "surface-container": "#eaedff",
+            "surface-container-highest": "#dae2fd",
+            "primary-fixed": "#e2dfff",
+            "secondary-fixed": "#6ffbbe",
+            "surface-variant": "#dae2fd",
+            "on-surface": "#131b2e",
+            "on-primary-fixed-variant": "#3323cc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "essay-reading": ["Newsreader"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "essay-reading": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .essay-textarea:focus {
+      outline: none;
+    }
+    .panel-transition {
+      transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease, padding 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ambient-card-shadow {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased h-screen flex flex-col overflow-hidden">
+<!-- Top Workspace Header -->
+<header class="bg-surface-container-lowest border-b border-outline-variant/60 w-full px-6 py-3 flex items-center justify-between shrink-0 z-20">
+<!-- Left: Brand & Essay Title -->
+<div class="flex items-center gap-4 min-w-0">
+<a class="flex items-center gap-2.5 shrink-0 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit_note">edit_note</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">BandCraft AI</span>
+</a>
+<div class="h-5 w-px bg-outline-variant/60 hidden sm:block"></div>
+<div class="flex items-center gap-2 min-w-0">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="toggle-panel-btn" title="Toggle Prompt &amp; Hints Panel" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="dock_to_right">dock_to_right</span>
+</button>
+<input aria-label="Essay title" class="font-label-lg text-label-lg text-on-surface bg-transparent border border-transparent hover:border-outline-variant/60 focus:border-primary-container focus:bg-surface-container-lowest rounded-lg px-2 py-1 truncate max-w-[260px] lg:max-w-[340px] transition-colors" type="text" value="Automation &amp; The Future of Employment"/>
+</div>
+</div>
+<!-- Right: Timer, Auto-save, Primary CTA -->
+<div class="flex items-center gap-3 sm:gap-4 shrink-0">
+<!-- Auto-save status -->
+<div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-low/70 border border-outline-variant/40" id="autosave-indicator">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant" id="autosave-text">Saved just now</span>
+</div>
+<!-- 40-minute Exam Countdown Timer Toggle -->
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/70 hover:bg-surface-container-low text-on-surface transition-all active:scale-[0.98]" id="timer-toggle-btn" title="Click to pause/resume 40-minute exam timer" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container" data-icon="timer" id="timer-icon">timer</span>
+<span class="font-label-lg text-label-lg tabular-nums text-on-surface" id="timer-display">38:42</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline">remaining</span>
+</button>
+<!-- Primary CTA -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-sm transition-all active:scale-[0.98]" id="grade-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span>Grade My Essay</span>
+</button>
+</div>
+</header>
+<!-- Main Split-Screen Workspace -->
+<div class="flex flex-1 min-h-0 overflow-hidden">
+<!-- Left Collapsible Panel (~320px) -->
+<aside class="w-[320px] bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col shrink-0 overflow-y-auto panel-transition" id="left-panel">
+<div class="p-6 space-y-6">
+<!-- Topic Tags -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+            Task 2 • Technology &amp; Society
+          </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40">
+            Academic
+          </span>
+</div>
+<!-- IELTS Task 2 Essay Prompt -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Essay Prompt</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Min. 250 words</span>
+</div>
+<div class="p-4 rounded-xl bg-background border border-outline-variant/60 space-y-3">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              Many jobs that were previously done by humans are now being performed by artificial intelligence and automated machines.
+            </p>
+<p class="font-body-md text-body-md text-on-surface font-medium leading-relaxed">
+              To what extent do you agree or disagree that the benefits of this trend outweigh the drawbacks?
+            </p>
+</div>
+</section>
+<div class="h-px bg-outline-variant/50"></div>
+<!-- Band 8 Vocabulary Hints -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container" data-icon="lightbulb">lightbulb</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Band 8 Vocabulary Hints</h3>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Click any collocation to copy it to your clipboard.
+          </p>
+<div class="space-y-2.5">
+<!-- Hint 1 -->
+<button class="w-full text-left p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 hover:border-primary-container/60 hover:bg-surface-container-low/50 transition-all group" onclick="copyHint(this, 'technological displacement')" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface group-hover:text-primary-container transition-colors">technological displacement</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="content_copy">content_copy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Loss of jobs caused by automation &amp; AI</p>
+</button>
+<!-- Hint 2 -->
+<button class="w-full text-left p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 hover:border-primary-container/60 hover:bg-surface-container-low/50 transition-all group" onclick="copyHint(this, 'augment human capabilities')" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface group-hover:text-primary-container transition-colors">augment human capabilities</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="content_copy">content_copy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Enhance rather than replace workers</p>
+</button>
+<!-- Hint 3 -->
+<button class="w-full text-left p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 hover:border-primary-container/60 hover:bg-surface-container-low/50 transition-all group" onclick="copyHint(this, 'socioeconomic disparity')" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface group-hover:text-primary-container transition-colors">socioeconomic disparity</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="content_copy">content_copy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Growing gap between income groups</p>
+</button>
+<!-- Hint 4 -->
+<button class="w-full text-left p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 hover:border-primary-container/60 hover:bg-surface-container-low/50 transition-all group" onclick="copyHint(this, 'proactive reskilling initiatives')" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface group-hover:text-primary-container transition-colors">proactive reskilling initiatives</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="content_copy">content_copy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Forward-looking workforce training</p>
+</button>
+</div>
+</section>
+</div>
+</aside>
+<!-- Center Distraction-Free Essay Editor -->
+<main class="flex-1 flex flex-col min-w-0 bg-background relative">
+<!-- Scrollable Writing Canvas -->
+<div class="flex-1 overflow-y-auto px-6 sm:px-12 lg:px-20 py-10">
+<div class="max-w-3xl mx-auto bg-surface-container-lowest border border-outline-variant/60 rounded-xl ambient-card-shadow px-8 sm:px-12 py-10 min-h-[calc(100vh-13rem)] flex flex-col">
+<!-- Subtle Editorial Header inside Paper -->
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-outline-variant/40">
+<span class="font-label-md text-label-md text-on-surface-variant">IELTS Academic • Writing Task 2</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Target: Band 8.0+</span>
+</div>
+<!-- Newsreader Serif Essay Writing Area -->
+<textarea class="essay-textarea w-full flex-1 resize-none border-0 p-0 bg-transparent font-essay-reading text-essay-reading text-on-surface placeholder:text-outline/60 leading-[1.8]" id="essay-editor" placeholder="Begin writing your IELTS Task 2 essay here..." spellcheck="true">The rapid integration of artificial intelligence and automated machinery into the modern workplace has sparked intense debate regarding the future of human employment. While some fear widespread technological displacement, I firmly believe that the advantages of this transformation—particularly in terms of productivity, safety, and economic innovation—far outweigh its potential drawbacks, provided that societies invest in proactive reskilling initiatives.
+
+On the one hand, the primary concern surrounding automation is the erosion of routine manual and clerical jobs. In sectors such as manufacturing, logistics, and customer service, algorithms and robotics can execute repetitive tasks with greater precision and lower operational costs than human workers. Consequently, without adequate policy intervention, this shift risks widening socioeconomic disparity, leaving displaced laborers vulnerable to prolonged unemployment.
+
+Nevertheless, the long-term benefits of artificial intelligence are substantial. First and foremost, automation relieves human beings from hazardous, monotonous, and physically grueling labor, thereby improving overall workplace safety and job satisfaction. Furthermore, rather than merely replacing workers, AI frequently serves to augment human capabilities. In fields like healthcare and engineering, intelligent systems analyze vast datasets in seconds, empowering professionals to make more accurate diagnoses and design more sustainable infrastructure.
+
+Ultimately, historical precedent demonstrates that technological revolutions generate entirely new industries and employment categories that were previously unimaginable. By reforming educational curricula and subsidizing lifelong vocational training, governments can ensure that the workforce adapts smoothly to these evolving demands. In conclusion, although automation presents undeniable transitional challenges, its capacity to elevate living standards and unlock human potential makes it an overwhelmingly positive development.</textarea>
+</div>
+</div>
+<!-- Bottom Status Bar -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/60 px-6 py-2.5 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:inline">
+            Distraction-free mode
+          </span>
+</div>
+<!-- Real-time Word Counter -->
+<div class="flex items-center gap-3">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-md text-label-md" id="word-target-badge">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span id="target-status-text">Target met</span>
+</div>
+<div class="font-label-lg text-label-lg text-on-surface tabular-nums">
+<span id="word-count">284</span>
+<span class="text-on-surface-variant font-normal"> / 250 words</span>
+</div>
+</div>
+</footer>
+</main>
+</div>
+<!-- Subtle Copy Toast -->
+<div class="fixed bottom-14 left-6 bg-inverse-surface text-inverse-on-surface px-3.5 py-2 rounded-lg font-label-md text-label-md shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50" id="toast">
+    Copied to clipboard
+  </div>
+<script>
+    // Collapsible Left Panel
+    const togglePanelBtn = document.getElementById('toggle-panel-btn');
+    const leftPanel = document.getElementById('left-panel');
+    let panelOpen = true;
+
+    togglePanelBtn.addEventListener('click', () => {
+      panelOpen = !panelOpen;
+      if (panelOpen) {
+        leftPanel.style.width = '320px';
+        leftPanel.style.opacity = '1';
+        leftPanel.classList.remove('border-r-0');
+        leftPanel.classList.add('border-r');
+      } else {
+        leftPanel.style.width = '0px';
+        leftPanel.style.opacity = '0';
+        leftPanel.classList.remove('border-r');
+        leftPanel.classList.add('border-r-0');
+      }
+    });
+
+    // 40-Minute Exam Countdown Timer Toggle
+    const timerToggleBtn = document.getElementById('timer-toggle-btn');
+    const timerDisplay = document.getElementById('timer-display');
+    const timerIcon = document.getElementById('timer-icon');
+    let totalSeconds = 38 * 60 + 42; // 38:42 remaining
+    let timerRunning = true;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    setInterval(() => {
+      if (timerRunning && totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      }
+    }, 1000);
+
+    timerToggleBtn.addEventListener('click', () => {
+      timerRunning = !timerRunning;
+      timerIcon.textContent = timerRunning ? 'timer' : 'pause_circle';
+    });
+
+    // Real-time Word Counter & Auto-save indicator
+    const editor = document.getElementById('essay-editor');
+    const wordCountEl = document.getElementById('word-count');
+    const wordTargetBadge = document.getElementById('word-target-badge');
+    const targetStatusText = document.getElementById('target-status-text');
+    const autosaveText = document.getElementById('autosave-text');
+    let saveTimeout;
+
+    function updateWordCount() {
+      const text = editor.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      wordCountEl.textContent = words;
+
+      if (words >= 250) {
+        wordTargetBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-md text-label-md';
+        wordTargetBadge.querySelector('span:first-child').className = 'w-2 h-2 rounded-full bg-secondary';
+        targetStatusText.textContent = 'Target met';
+      } else {
+        wordTargetBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md border border-outline-variant/40';
+        wordTargetBadge.querySelector('span:first-child').className = 'w-2 h-2 rounded-full bg-outline';
+        targetStatusText.textContent = `${250 - words} words to go`;
+      }
+    }
+
+    editor.addEventListener('input', () => {
+      updateWordCount();
+      autosaveText.textContent = 'Saving...';
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        autosaveText.textContent = 'Saved just now';
+      }, 600);
+    });
+
+    // Copy Band 8 Vocabulary Hint
+    function copyHint(btn, phrase) {
+      navigator.clipboard?.writeText(phrase);
+      const toast = document.getElementById('toast');
+      toast.textContent = `Copied "${phrase}"`;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    // Initialize word count on load
+    updateWordCount();
+  </script>
+</body></html>
