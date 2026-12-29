@@ -10,3 +10,8 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: bandcraft-test-only-jwt-secret-key-minimum-32-bytes-long-256-bits
+    access-expiration-ms: 3600000

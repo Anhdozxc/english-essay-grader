@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   motion,
   useReducedMotion,
@@ -9,19 +10,24 @@ import {
 } from "framer-motion";
 import {
   Activity,
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Eye,
   Layers,
+  LogOut,
   RefreshCw,
   Server,
+  Settings,
   Sparkles,
   WifiOff,
 } from "lucide-react";
 import { AuroraBackground } from "@/components/motion/AuroraBackground";
 import { SpotlightCard } from "@/components/motion/SpotlightCard";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { useAuth } from "@/contexts/AuthContext";
+import { API_BASE_URL } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 interface HealthPayload {
@@ -30,9 +36,6 @@ interface HealthPayload {
 }
 
 type ConnectionState = "checking" | "online" | "offline";
-
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080";
 
 const HERO_WORDS = [
   "Master",
@@ -43,8 +46,9 @@ const HERO_WORDS = [
   "Craft.",
 ];
 
-export default function StageOneShowcasePage() {
+export default function LandingShowcasePage() {
   const prefersReducedMotion = useReducedMotion();
+  const { user, isAuthenticated, logout } = useAuth();
   const [motionMode, setMotionMode] = useState<"showcase" | "calm">("showcase");
   const [connectionState, setConnectionState] =
     useState<ConnectionState>("checking");
@@ -95,6 +99,8 @@ export default function StageOneShowcasePage() {
     void checkBackendHealth();
   }, [checkBackendHealth]);
 
+  const primaryDestination = isAuthenticated ? "/settings" : "/login";
+
   return (
     <SmoothScrollProvider enabled={motionMode === "showcase"}>
       <AuroraBackground
@@ -102,27 +108,27 @@ export default function StageOneShowcasePage() {
       >
         {/* Sticky Top Editorial Header */}
         <header className="sticky top-0 z-30 border-b border-hairline/80 bg-white/75 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-margin py-3.5">
-            <div className="flex items-center gap-2.5">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-margin py-3.5">
+            <Link href="/" className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-indigo text-white shadow-band-glow">
                 <Sparkles className="h-4 w-4" />
               </div>
-              <div>
+              <div className="flex items-center gap-2">
                 <span className="font-display text-base font-bold tracking-tight text-ink">
                   BandCraft AI
                 </span>
-                <span className="ml-2 rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-brand-indigo">
-                  Stage 1 Foundation
+                <span className="hidden rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-brand-indigo sm:inline-block">
+                  Stage 2 Auth &amp; Goals
                 </span>
               </div>
-            </div>
+            </Link>
 
-            {/* Dual-Mode Motion Switcher */}
-            <div className="flex items-center gap-2">
+            {/* Right Controls: Motion Switcher + Auth Actions */}
+            <div className="flex items-center gap-3">
               <div
                 role="group"
                 aria-label="Motion mode toggle"
-                className="inline-flex items-center rounded-full border border-hairline bg-canvas p-1 text-xs font-medium"
+                className="hidden items-center rounded-full border border-hairline bg-canvas p-1 text-xs font-medium md:inline-flex"
               >
                 <button
                   type="button"
@@ -149,6 +155,45 @@ export default function StageOneShowcasePage() {
                   Calm Focus
                 </button>
               </div>
+
+              {isAuthenticated && user ? (
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/settings"
+                    className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-white px-3.5 py-2 text-label-md font-medium text-ink transition-colors hover:bg-surface-container-low"
+                  >
+                    <Settings className="h-3.5 w-3.5 text-brand-indigo" />
+                    <span className="max-w-[140px] truncate">
+                      {user.fullName}
+                    </span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={logout}
+                    aria-label="Sign out"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3 py-2 text-label-md font-medium text-ink-secondary transition-colors hover:border-red-200 hover:bg-semantic-grammar-bg hover:text-red-700"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">Sign Out</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/login"
+                    className="rounded-lg px-3.5 py-2 text-label-md font-medium text-ink-secondary transition-colors hover:bg-surface-container-low hover:text-ink"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    href="/login?mode=register"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-indigo px-4 py-2 text-label-md font-semibold text-white shadow-sm transition-colors hover:bg-brand-indigo-hover"
+                  >
+                    <span>Start Writing</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </header>
@@ -173,7 +218,7 @@ export default function StageOneShowcasePage() {
                 <div className="lg:col-span-7">
                   <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/80 px-3 py-1 text-label-md text-brand-indigo">
                     <Layers className="h-3.5 w-3.5" />
-                    <span>Design System: Editorial Precision + Lenis Motion</span>
+                    <span>Editorial Precision · IELTS Writing Diagnostics</span>
                   </div>
 
                   {/* Kinetic Staggered Headline Reveal */}
@@ -203,17 +248,15 @@ export default function StageOneShowcasePage() {
                   </h1>
 
                   <p className="mt-4 max-w-xl text-body-lg text-ink-secondary">
-                    Stage 1 architecture skeleton is live: 9 Stitch screens
-                    synced, 6-table Flyway PostgreSQL schema verified, and
-                    reusable Aurora, Spotlight, and Lenis motion primitives
-                    ready for TDD feature delivery.
+                    Receive structured 4-criteria IELTS band diagnostics, inline
+                    grammar &amp; lexical highlights, and Band 8.0+ rewrites
+                    calibrated to your personal target band and exam timeline.
                   </p>
 
-                  {/* Moving Conic-Gradient Border Primary CTA */}
+                  {/* Primary & Secondary CTAs */}
                   <div className="mt-7 flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => void checkBackendHealth()}
+                    <Link
+                      href={primaryDestination}
                       className="group relative inline-flex overflow-hidden rounded-xl p-[1.5px] shadow-band-glow focus:outline-none focus:ring-2 focus:ring-brand-indigo/40"
                     >
                       <span
@@ -221,21 +264,29 @@ export default function StageOneShowcasePage() {
                         className="absolute inset-[-180%] animate-border-spin bg-[conic-gradient(from_90deg_at_50%_50%,#4F46E5_0%,#818CF8_35%,#10B981_65%,#4F46E5_100%)]"
                       />
                       <span className="relative inline-flex items-center gap-2 rounded-[10.5px] bg-brand-indigo px-5 py-2.5 text-label-lg text-white transition-colors group-hover:bg-brand-indigo-hover">
-                        <RefreshCw
-                          className={cn(
-                            "h-4 w-4",
-                            connectionState === "checking" && "animate-spin"
-                          )}
-                        />
-                        Ping Backend /api/health
+                        <span>
+                          {isAuthenticated
+                            ? "Open Profile & Goals"
+                            : "Start Writing Free"}
+                        </span>
+                        <ArrowRight className="h-4 w-4" />
                       </span>
-                    </button>
+                    </Link>
+
+                    {!isAuthenticated && (
+                      <Link
+                        href="/login"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-white px-4 py-2.5 text-label-lg text-ink transition-colors hover:bg-slate-50"
+                      >
+                        <span>Sign In</span>
+                      </Link>
+                    )}
 
                     <a
                       href={`${API_BASE_URL}/swagger-ui.html`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-white px-4 py-2.5 text-label-lg text-ink transition-colors hover:bg-slate-50"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-white px-4 py-2.5 text-label-lg text-ink-secondary transition-colors hover:bg-slate-50 hover:text-ink"
                     >
                       <span>Open Swagger UI</span>
                       <ArrowUpRight className="h-4 w-4 text-ink-muted" />
@@ -277,7 +328,7 @@ export default function StageOneShowcasePage() {
                     <div className="mt-4 space-y-3 text-body-sm">
                       <div className="flex items-center justify-between text-ink-secondary">
                         <span>Endpoint</span>
-                        <code className="rounded bg-white px-2 py-0.5 font-mono text-xs text-ink border border-hairline">
+                        <code className="rounded border border-hairline bg-white px-2 py-0.5 font-mono text-xs text-ink">
                           GET {API_BASE_URL}/api/health
                         </code>
                       </div>
@@ -303,11 +354,25 @@ export default function StageOneShowcasePage() {
                             <p>// Backend not reachable yet ({errorMessage})</p>
                             <p className="text-slate-400">
                               Start Spring Boot on :8080 then click &quot;Ping
-                              Backend /api/health&quot;.
+                              Backend&quot;.
                             </p>
                           </div>
                         )}
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() => void checkBackendHealth()}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-hairline bg-white px-3 py-2 text-label-md font-medium text-ink transition-colors hover:bg-surface-container-low"
+                      >
+                        <RefreshCw
+                          className={cn(
+                            "h-3.5 w-3.5 text-brand-indigo",
+                            connectionState === "checking" && "animate-spin"
+                          )}
+                        />
+                        <span>Ping Backend /api/health</span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -323,11 +388,11 @@ export default function StageOneShowcasePage() {
                   Interactive Motion Primitives
                 </p>
                 <h2 className="mt-1 font-display text-headline-md text-ink">
-                  Hover across cards to preview Cursor Spotlight & Typography
+                  Hover across cards to preview Cursor Spotlight &amp; Typography
                 </h2>
               </div>
               <span className="hidden text-body-sm text-ink-muted sm:inline">
-                Plus Jakarta Sans · Inter · Newsreader
+                Plus Jakarta Sans &middot; Inter &middot; Newsreader
               </span>
             </div>
 
@@ -348,8 +413,8 @@ export default function StageOneShowcasePage() {
                   Half-Band Rounding Engine
                 </h3>
                 <p className="mt-1.5 text-body-md text-ink-secondary">
-                  Strict IELTS nearest-0.5 rounding contract (`6.25 → 6.5`,
-                  `6.125 → 6.0`, `6.75 → 7.0`) enforced via TDD.
+                  Strict IELTS nearest-0.5 rounding contract (6.25 to 6.5, 6.125
+                  to 6.0, 6.75 to 7.0) enforced via TDD.
                 </p>
 
                 <dl className="mt-5 divide-y divide-slate-100 border-t border-slate-100 text-body-sm">
@@ -432,8 +497,8 @@ export default function StageOneShowcasePage() {
                 </h3>
                 <p className="mt-1.5 text-body-md text-ink-secondary">
                   High-craft Aurora, Parallax, and Lenis inertia power Showcase
-                  views, while Writing Studio shifts to distraction-free Calm
-                  Focus and honors{" "}
+                  views, while Settings and Writing Studio shift to
+                  distraction-free Calm Focus and honor{" "}
                   <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">
                     prefers-reduced-motion
                   </code>
@@ -450,7 +515,7 @@ export default function StageOneShowcasePage() {
                   <div className="mt-1.5 flex items-center justify-between">
                     <span>Free Tier Quota Spec</span>
                     <span className="font-semibold tabular-nums text-ink">
-                      2 essays / day · 50–1000w
+                      2 essays / day &middot; 50–1000w
                     </span>
                   </div>
                 </div>
