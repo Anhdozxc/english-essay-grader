@@ -1,6 +1,72 @@
 export type UserRole = "USER" | "ADMIN";
 export type PlanType = "FREE" | "PRO";
 export type FeedbackLanguage = "VI" | "EN";
+export type TaskType = "IELTS_TASK_1" | "IELTS_TASK_2" | "GENERAL_ESSAY";
+export type EssayStatus = "DRAFT" | "GRADED" | "ARCHIVED";
+
+export interface VocabHint {
+  phrase: string;
+  meaning: string;
+}
+
+export interface WritingPrompt {
+  id: string;
+  slug: string;
+  title: string;
+  taskType: TaskType;
+  topicCategory: string;
+  questionType: string;
+  difficultyBand: number;
+  promptText: string;
+  vocabHints: VocabHint[];
+  isCustom: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateCustomPromptPayload {
+  title: string;
+  taskType?: TaskType;
+  topicCategory?: string;
+  questionType?: string;
+  difficultyBand?: number;
+  promptText: string;
+  vocabHints?: VocabHint[];
+}
+
+export interface EssayDraft {
+  id: string;
+  userId: string;
+  promptId: string | null;
+  title: string;
+  taskType: TaskType;
+  customPromptText: string | null;
+  draftContent: string;
+  wordCount: number;
+  timeSpentSeconds: number;
+  latestVersionNo: number;
+  latestOverallBand: number | null;
+  status: EssayStatus;
+  prompt: WritingPrompt | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateEssayPayload {
+  promptId?: string | null;
+  title?: string;
+  taskType?: TaskType;
+  customPromptText?: string | null;
+  draftContent?: string;
+  timeSpentSeconds?: number;
+}
+
+export interface SaveEssayDraftPayload {
+  title?: string;
+  customPromptText?: string | null;
+  draftContent: string;
+  timeSpentSeconds?: number;
+}
 
 export interface UserProfile {
   id: string;
@@ -229,6 +295,77 @@ export const userApi = {
 
   updateMe(payload: UpdateProfilePayload): Promise<UserProfile> {
     return apiRequest<UserProfile>("/api/users/me", {
+      method: "PUT",
+      body: payload,
+    });
+  },
+};
+
+export interface PromptFilterParams {
+  topic?: string;
+  taskType?: string;
+  questionType?: string;
+  q?: string;
+}
+
+export const promptApi = {
+  list(params: PromptFilterParams = {}): Promise<WritingPrompt[]> {
+    const search = new URLSearchParams();
+    if (params.topic && params.topic !== "All") {
+      search.set("topic", params.topic);
+    }
+    if (params.taskType && params.taskType !== "All") {
+      search.set("taskType", params.taskType);
+    }
+    if (params.questionType && params.questionType !== "All") {
+      search.set("questionType", params.questionType);
+    }
+    if (params.q && params.q.trim().length > 0) {
+      search.set("q", params.q.trim());
+    }
+    const qs = search.toString();
+    return apiRequest<WritingPrompt[]>(`/api/prompts${qs ? `?${qs}` : ""}`, {
+      method: "GET",
+    });
+  },
+
+  getById(id: string): Promise<WritingPrompt> {
+    return apiRequest<WritingPrompt>(`/api/prompts/${id}`, {
+      method: "GET",
+    });
+  },
+
+  createCustom(payload: CreateCustomPromptPayload): Promise<WritingPrompt> {
+    return apiRequest<WritingPrompt>("/api/prompts", {
+      method: "POST",
+      body: payload,
+    });
+  },
+};
+
+export const essayApi = {
+  create(payload: CreateEssayPayload): Promise<EssayDraft> {
+    return apiRequest<EssayDraft>("/api/essays", {
+      method: "POST",
+      body: payload,
+    });
+  },
+
+  list(promptId?: string): Promise<EssayDraft[]> {
+    const qs = promptId ? `?promptId=${encodeURIComponent(promptId)}` : "";
+    return apiRequest<EssayDraft[]>(`/api/essays${qs}`, {
+      method: "GET",
+    });
+  },
+
+  getById(id: string): Promise<EssayDraft> {
+    return apiRequest<EssayDraft>(`/api/essays/${id}`, {
+      method: "GET",
+    });
+  },
+
+  saveDraft(id: string, payload: SaveEssayDraftPayload): Promise<EssayDraft> {
+    return apiRequest<EssayDraft>(`/api/essays/${id}/draft`, {
       method: "PUT",
       body: payload,
     });

@@ -99,7 +99,9 @@ export default function LandingShowcasePage() {
     void checkBackendHealth();
   }, [checkBackendHealth]);
 
-  const primaryDestination = isAuthenticated ? "/settings" : "/login";
+  const primaryDestination = isAuthenticated
+    ? "/prompts"
+    : "/login?mode=register";
 
   return (
     <SmoothScrollProvider enabled={motionMode === "showcase"}>
@@ -118,7 +120,7 @@ export default function LandingShowcasePage() {
                   BandCraft AI
                 </span>
                 <span className="hidden rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-brand-indigo sm:inline-block">
-                  Stage 2 Auth &amp; Goals
+                  Stage 3A Writing Studio
                 </span>
               </div>
             </Link>
@@ -228,13 +230,13 @@ export default function LandingShowcasePage() {
                         key={word}
                         initial={
                           prefersReducedMotion
-                            ? { opacity: 1 }
-                            : { opacity: 0, y: 18 }
+                            ? false
+                            : { opacity: 0.99, y: 12 }
                         }
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
-                          duration: 0.48,
-                          delay: prefersReducedMotion ? 0 : idx * 0.055,
+                          duration: 0.42,
+                          delay: prefersReducedMotion ? 0 : idx * 0.045,
                           ease: [0.16, 1, 0.3, 1],
                         }}
                         className={cn(
@@ -266,7 +268,7 @@ export default function LandingShowcasePage() {
                       <span className="relative inline-flex items-center gap-2 rounded-[10.5px] bg-brand-indigo px-5 py-2.5 text-label-lg text-white transition-colors group-hover:bg-brand-indigo-hover">
                         <span>
                           {isAuthenticated
-                            ? "Open Profile & Goals"
+                            ? "Open Prompt Library"
                             : "Start Writing Free"}
                         </span>
                         <ArrowRight className="h-4 w-4" />

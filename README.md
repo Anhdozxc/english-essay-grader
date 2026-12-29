@@ -105,7 +105,8 @@ npm run dev
 |---|---|---|
 | **Chặng 1** | Khởi tạo Monorepo, đồng bộ 9 màn hình thiết kế & Design System, lập đặc tả (`AGENTS.md`, `SPEC.md`, `DESIGN.md`), tạo Flyway `V1__init_schema.sql` (6 bảng) và dựng khung Backend/Frontend kèm Motion primitives | **Done** |
 | **Chặng 2** | F01 Xác thực người dùng (Spring Security + JWT: đăng ký, đăng nhập, đăng xuất) và F02 Hồ sơ cá nhân + Mục tiêu Band (`4.0`–`9.0` bước `0.5`, Flyway `V2__add_user_profile_columns.sql`, `/login`, `/settings`) theo quy trình TDD | **Done** |
-| **Chặng 3** | Ngân hàng đề viết (`Prompt Library`), không gian viết bài (`Writing Studio`), tích hợp AI Grading Engine 4 tiêu chí IELTS, làm tròn điểm `0.5`, inline highlights và chấm lại đa phiên bản (`v1 -> v2 -> v3`) | Pending |
+| **Chặng 3A** | F03 Thư viện 20+ đề IELTS Writing Task 2 kèm gợi ý từ vựng Band 8.0+ & tạo đề tùy chỉnh (`/prompts`), F04 Không gian viết bài Writing Studio (`/studio`: đếm từ/đoạn real-time, đồng hồ đếm ngược 40:00, auto-save nháp 2 lớp vào PostgreSQL, bảo mật IDOR, Flyway `V3__prompts_seed_and_drafts.sql`) theo quy trình TDD | **Done** |
+| **Chặng 3B** | Tích hợp AI Grading Engine 4 tiêu chí IELTS (Gemini AI), công thức làm tròn điểm `0.5`, chú thích lỗi inline semantic highlights, nâng cấp câu Band 8.0+, kho bài viết (`My Essays Archive`) và chấm lại đa phiên bản (`v1 -> v2 -> v3`) | Pending |
 | **Chặng 4** | Kiểm soát Quota gói Free (2 lượt chấm/ngày, giới hạn 50–1000 từ), bảng điều khiển phân tích tiến độ (`Progress Analytics`) và luồng nâng cấp gói Pro qua VietQR | Pending |
 | **Chặng 5** | Trang quản trị hệ thống (`Admin Control Panel`), phân quyền `RBAC`, quản lý đề thi và duyệt giao dịch nâng cấp | Pending |
 | **Chặng 6** | Kiểm thử tích hợp đầu-cuối (E2E), rà soát bảo mật, tối ưu hiệu năng và hoàn thiện đóng gói triển khai | Pending |

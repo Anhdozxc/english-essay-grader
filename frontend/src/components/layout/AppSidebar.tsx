@@ -31,22 +31,20 @@ const NAV_ITEMS: NavItem[] = [
     label: "Writing Studio",
     href: "/studio",
     icon: PenLine,
-    available: false,
-    stageHint: "Stage 3",
+    available: true,
   },
   {
     label: "Prompt Library",
     href: "/prompts",
     icon: BookOpen,
-    available: false,
-    stageHint: "Stage 3",
+    available: true,
   },
   {
     label: "My Essays",
     href: "/essays",
     icon: FileText,
     available: false,
-    stageHint: "Stage 3",
+    stageHint: "Stage 3B",
   },
   {
     label: "Analytics",
@@ -113,21 +111,21 @@ export function AppSidebar() {
             <span className="truncate font-display text-headline-sm font-bold text-on-surface">
               BandCraft AI
             </span>
-            <span className="truncate text-label-md text-on-surface-variant">
+            <span className="truncate text-[11px] font-medium leading-4 text-on-surface-variant">
               IELTS Academic Workspace
             </span>
           </div>
         </Link>
 
         {/* Primary CTA */}
-        <button
-          type="button"
-          onClick={() => handleUnavailableClick("Writing Studio", "Stage 3")}
+        <Link
+          href="/studio"
+          onClick={onNavigate}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-container px-4 py-2.5 text-label-lg text-on-primary shadow-sm transition-all duration-150 hover:bg-primary active:scale-[0.98]"
         >
           <Plus className="h-4 w-4" />
           <span>New Essay</span>
-        </button>
+        </Link>
 
         {/* Navigation Links */}
         <nav
