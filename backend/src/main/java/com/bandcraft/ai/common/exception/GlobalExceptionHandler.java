@@ -1,5 +1,6 @@
 package com.bandcraft.ai.common.exception;
 
+import com.bandcraft.ai.grading.AiProviderUnavailableException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -205,6 +206,21 @@ public class GlobalExceptionHandler {
                 request.getRequestURI()
         );
         return ResponseEntity.badRequest().body(body);
+    }
+
+    @ExceptionHandler(AiProviderUnavailableException.class)
+    public ResponseEntity<ApiErrorResponse> handleAiProviderUnavailable(
+            AiProviderUnavailableException ex,
+            HttpServletRequest request
+    ) {
+        log.warn("AI grading service unavailable on {} {}: {}", request.getMethod(), request.getRequestURI(), ex.getMessage());
+        ApiErrorResponse body = ApiErrorResponse.of(
+                HttpStatus.SERVICE_UNAVAILABLE.value(),
+                "SERVICE_UNAVAILABLE",
+                "Our AI examiner is temporarily busy or unreachable. Your essay draft is safely saved—please try again in a moment.",
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(body);
     }
 
     @ExceptionHandler(Exception.class)

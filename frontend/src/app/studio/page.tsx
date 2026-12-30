@@ -31,12 +31,15 @@ import {
   X,
 } from "lucide-react";
 import { AppSidebar } from "@/components/layout/AppSidebar";
+import { GradingProgressOverlay } from "@/components/grading/GradingProgressOverlay";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   ApiError,
   essayApi,
+  gradingApi,
   promptApi,
   type EssayDraft,
+  type ExamSystem,
   type TaskType,
   type WritingPrompt,
 } from "@/lib/api";
@@ -161,10 +164,14 @@ function WritingStudioInner() {
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [savedTimeLabel, setSavedTimeLabel] = useState<string | null>(null);
 
-  // Copy hint feedback & Grade readiness dialog
+  // Copy hint feedback, exam system selector & real AI grading overlay state
+  const [examSystem, setExamSystem] = useState<ExamSystem>("IELTS_TASK2");
   const [copiedPhrase, setCopiedPhrase] = useState<string | null>(null);
   const [toastText, setToastText] = useState<string | null>(null);
   const [gradeSubmitting, setGradeSubmitting] = useState<boolean>(false);
+  const [gradingOverlayOpen, setGradingOverlayOpen] = useState<boolean>(false);
+  const [gradingStep, setGradingStep] = useState<number>(0);
+  const [gradingError, setGradingError] = useState<string | null>(null);
   const [gradeDialog, setGradeDialog] = useState<{
     mode: "warning" | "ready";
     title: string;
@@ -552,40 +559,94 @@ function WritingStudioInner() {
   );
 
   const handleGradeEssay = async () => {
+    if (gradeSubmitting) return;
     if (debounceTimerRef.current) {
       window.clearTimeout(debounceTimerRef.current);
     }
-    setGradeSubmitting(true);
-    try {
-      const saved = await syncDraftToBackend();
 
-      if (wordCount < MIN_GRADE_WORDS) {
+    if (wordCount < MIN_GRADE_WORDS) {
+      setGradeSubmitting(true);
+      try {
+        const saved = await syncDraftToBackend();
         setGradeDialog({
           mode: "warning",
           title: "Essay is too short to grade",
-          message: `Your draft currently has ${wordCount} ${wordCount === 1 ? "word" : "words"}. BandCraft AI requires at least ${MIN_GRADE_WORDS} words (and recommends 250+ words for IELTS Task 2) to evaluate Task Response and Coherence reliably.`,
+          message: `Your draft currently has ${wordCount} ${wordCount === 1 ? "word" : "words"}. BandCraft AI requires at least ${MIN_GRADE_WORDS} words (and recommends 250+ words for IELTS/VSTEP Task 2) to evaluate your essay reliably.`,
           savedEssayId: saved?.id ?? essayIdRef.current,
         });
-        return;
+      } finally {
+        setGradeSubmitting(false);
       }
+      return;
+    }
 
-      if (wordCount > MAX_GRADE_WORDS) {
+    if (wordCount > MAX_GRADE_WORDS) {
+      setGradeSubmitting(true);
+      try {
+        const saved = await syncDraftToBackend();
         setGradeDialog({
           mode: "warning",
           title: "Essay exceeds maximum grading length",
           message: `Your draft currently has ${wordCount} words, which exceeds the ${MAX_GRADE_WORDS}-word submission cap. Please condense your arguments before submitting for grading.`,
           savedEssayId: saved?.id ?? essayIdRef.current,
         });
+      } finally {
+        setGradeSubmitting(false);
+      }
+      return;
+    }
+
+    // Lock button, open Framer Motion progress stepper, save draft & invoke real Gemini grading
+    setGradeSubmitting(true);
+    setGradingError(null);
+    setGradingStep(0);
+    setGradingOverlayOpen(true);
+
+    const stepTimers: number[] = [];
+    try {
+      const saved = await syncDraftToBackend();
+      const targetEssayId = saved?.id ?? essayIdRef.current;
+      if (!targetEssayId) {
+        setGradingError(
+          "Could not save your draft to the server before grading. Please check your connection and retry."
+        );
         return;
       }
 
-      setGradeDialog({
-        mode: "ready",
-        title: "Draft saved — Ready for Stage 3B AI Grading",
-        message:
-          "Your latest essay draft has been persisted safely to PostgreSQL with verified word count and elapsed time. Gemini AI 4-criteria IELTS grading, inline highlights, and Band 8.0+ rewrites will connect directly to this button in Stage 3B.",
-        savedEssayId: saved?.id ?? essayIdRef.current,
+      // Step 2: Loading Official Rubric & Anchor Essays
+      setGradingStep(1);
+      stepTimers.push(
+        window.setTimeout(() => {
+          setGradingStep((prev) => (prev < 2 ? 2 : prev));
+        }, 700)
+      );
+      stepTimers.push(
+        window.setTimeout(() => {
+          setGradingStep((prev) => (prev < 3 ? 3 : prev));
+        }, 3200)
+      );
+
+      await gradingApi.gradeEssay(targetEssayId, {
+        examSystem,
+        content: latestPayloadRef.current.draftContent,
+        timeSpentSeconds: latestPayloadRef.current.timeSpentSeconds,
       });
+
+      stepTimers.forEach((id) => window.clearTimeout(id));
+      setGradingStep(4);
+
+      window.setTimeout(() => {
+        router.push(`/essays/${targetEssayId}`);
+      }, 320);
+    } catch (error) {
+      stepTimers.forEach((id) => window.clearTimeout(id));
+      if (error instanceof ApiError) {
+        setGradingError(error.message);
+      } else {
+        setGradingError(
+          "Our AI examiner encountered an unexpected error. Your draft is safely preserved—please try again."
+        );
+      }
     } finally {
       setGradeSubmitting(false);
     }
@@ -645,15 +706,15 @@ function WritingStudioInner() {
   const isTimeUp = secondsRemaining === 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-on-surface md:h-screen md:flex-row md:overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-background text-on-surface md:h-screen md:max-h-screen md:flex-row md:overflow-hidden">
       <AppSidebar />
 
       {/* Calm Focus Split-Screen Writing Studio */}
-      <div className="flex min-w-0 flex-1 flex-col md:h-screen md:overflow-hidden">
-        {/* Top Studio Toolbar */}
-        <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface-container-lowest px-4 py-3 sm:px-6">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col md:h-screen md:overflow-hidden">
+        {/* Top Studio Toolbar — Single-Row Desktop Ergonomics at 1280px+ */}
+        <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-hairline bg-surface-container-lowest px-4 py-2.5 lg:flex-nowrap lg:px-5">
           {/* Left: Collapse Panel Toggle + Editable Essay Title */}
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               type="button"
               onClick={() => setPanelOpen((prev) => !prev)}
@@ -667,12 +728,12 @@ function WritingStudioInner() {
                   ? "Collapse Prompt & Hints Panel"
                   : "Expand Prompt & Hints Panel"
               }
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-container-lowest text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-container-lowest text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
             >
               {panelOpen ? (
-                <PanelLeftClose className="h-[18px] w-[18px]" />
+                <PanelLeftClose className="h-4 w-4" />
               ) : (
-                <PanelLeftOpen className="h-[18px] w-[18px]" />
+                <PanelLeftOpen className="h-4 w-4" />
               )}
             </button>
 
@@ -682,44 +743,82 @@ function WritingStudioInner() {
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Enter essay title..."
-              className="min-w-0 flex-1 truncate rounded-lg border border-transparent bg-transparent px-2.5 py-1.5 font-display text-label-lg font-semibold text-on-surface transition-colors hover:border-outline-variant/60 focus:border-primary-container focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary-container/15 sm:max-w-sm"
+              className="min-w-0 flex-1 truncate rounded-lg border border-transparent bg-transparent px-2 py-1 font-display text-label-lg font-semibold text-on-surface transition-colors hover:border-outline-variant/60 focus:border-primary-container focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary-container/15"
             />
           </div>
 
-          {/* Right: Auto-save Status, 40:00 Countdown Timer, Grade CTA */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          {/* Right: Exam System Selector, Auto-save Status, 40:00 Countdown Timer, Grade CTA */}
+          <div className="flex shrink-0 flex-wrap items-center gap-2 lg:flex-nowrap">
+            {/* Compact Exam System Selector (IELTS Task 2 vs VSTEP MOET) */}
+            <div
+              role="radiogroup"
+              aria-label="Grading exam system"
+              className="inline-flex shrink-0 items-center rounded-lg border border-outline-variant/80 bg-surface-container-low/80 p-0.5"
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={examSystem === "IELTS_TASK2"}
+                disabled={gradeSubmitting}
+                onClick={() => setExamSystem("IELTS_TASK2")}
+                className={cn(
+                  "whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold transition-all duration-150",
+                  examSystem === "IELTS_TASK2"
+                    ? "bg-surface-container-lowest text-primary shadow-sm"
+                    : "text-on-surface-variant hover:text-on-surface"
+                )}
+              >
+                IELTS Task 2 (0–9.0)
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={examSystem === "VSTEP_MOET"}
+                disabled={gradeSubmitting}
+                onClick={() => setExamSystem("VSTEP_MOET")}
+                className={cn(
+                  "whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold transition-all duration-150",
+                  examSystem === "VSTEP_MOET"
+                    ? "bg-surface-container-lowest text-secondary shadow-sm"
+                    : "text-on-surface-variant hover:text-on-surface"
+                )}
+              >
+                VSTEP - Bộ GD&amp;ĐT (0–10.0)
+              </button>
+            </div>
+
             {/* Auto-save indicator */}
             <div
               role="status"
               aria-live="polite"
-              className="flex items-center gap-2 rounded-full border border-outline-variant/50 bg-surface-container-low/80 px-3 py-1.5 text-label-md text-on-surface-variant"
+              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-outline-variant/50 bg-surface-container-low/80 px-2.5 py-1 text-[11px] font-medium text-on-surface-variant"
             >
               {saveState === "saving" ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-primary-container" />
+                  <Loader2 className="h-3 w-3 animate-spin text-primary-container" />
                   <span>Saving...</span>
                 </>
               ) : saveState === "saved" ? (
                 <>
-                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
                   <span className="tabular-nums">
-                    {savedTimeLabel ? `Saved at ${savedTimeLabel}` : "Saved"}
+                    {savedTimeLabel ? `Saved ${savedTimeLabel}` : "Saved"}
                   </span>
                 </>
               ) : saveState === "unsaved" ? (
                 <>
-                  <span className="h-2 w-2 rounded-full bg-semantic-vocab" />
-                  <span>Saving soon...</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-semantic-vocab" />
+                  <span>Unsaved</span>
                 </>
               ) : saveState === "offline" ? (
                 <>
-                  <span className="h-2 w-2 rounded-full bg-semantic-grammar" />
-                  <span>Saved locally</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-semantic-grammar" />
+                  <span>Local</span>
                 </>
               ) : (
                 <>
-                  <span className="h-2 w-2 rounded-full bg-outline/60" />
-                  <span>Auto-save ready</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-outline/60" />
+                  <span>Ready</span>
                 </>
               )}
             </div>
@@ -727,7 +826,7 @@ function WritingStudioInner() {
             {/* 40:00 Exam Countdown Timer with Start / Pause / Reset */}
             <div
               className={cn(
-                "flex items-center gap-1 rounded-lg border bg-surface-container-lowest px-2 py-1 transition-colors",
+                "flex shrink-0 items-center gap-1 rounded-lg border bg-surface-container-lowest px-1.5 py-1 transition-colors",
                 isTimeUp
                   ? "border-semantic-grammar/60 bg-semantic-grammar-bg/50"
                   : isLowTime
@@ -737,7 +836,7 @@ function WritingStudioInner() {
             >
               <Clock
                 className={cn(
-                  "ml-1 h-4 w-4",
+                  "ml-0.5 h-3.5 w-3.5",
                   isTimeUp
                     ? "text-semantic-grammar"
                     : isLowTime
@@ -748,7 +847,7 @@ function WritingStudioInner() {
               <span
                 aria-label="Exam countdown timer"
                 className={cn(
-                  "px-1.5 text-label-lg font-semibold tabular-nums",
+                  "px-1 text-label-md font-semibold tabular-nums",
                   isTimeUp
                     ? "text-red-700"
                     : isLowTime
@@ -765,17 +864,17 @@ function WritingStudioInner() {
                 disabled={isTimeUp}
                 aria-label={timerRunning ? "Pause timer" : "Start timer"}
                 title={timerRunning ? "Pause timer" : "Start 40-minute timer"}
-                className="inline-flex h-7 items-center gap-1 rounded-md bg-surface-container-low px-2 text-label-sm font-semibold text-on-surface transition-colors hover:bg-surface-container disabled:opacity-50"
+                className="inline-flex h-6 items-center gap-1 rounded-md bg-surface-container-low px-1.5 text-label-sm font-semibold text-on-surface transition-colors hover:bg-surface-container disabled:opacity-50"
               >
                 {timerRunning ? (
                   <>
                     <Pause className="h-3 w-3" />
-                    <span className="hidden sm:inline">Pause</span>
+                    <span className="hidden 2xl:inline">Pause</span>
                   </>
                 ) : (
                   <>
                     <Play className="h-3 w-3" />
-                    <span className="hidden sm:inline">Start</span>
+                    <span className="hidden 2xl:inline">Start</span>
                   </>
                 )}
               </button>
@@ -785,9 +884,9 @@ function WritingStudioInner() {
                 onClick={handleResetTimer}
                 aria-label="Reset timer to 40:00"
                 title="Reset timer to 40:00"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3 w-3" />
               </button>
             </div>
 
@@ -796,7 +895,7 @@ function WritingStudioInner() {
               type="button"
               onClick={() => void handleGradeEssay()}
               disabled={gradeSubmitting}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary-container px-4 py-2 text-label-lg text-on-primary shadow-sm transition-all duration-150 hover:bg-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-primary-container px-3.5 py-1.5 text-label-md font-semibold text-on-primary shadow-sm transition-all duration-150 hover:bg-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {gradeSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1049,11 +1148,13 @@ function WritingStudioInner() {
             )}
 
             {/* Scrollable Paper Sheet */}
-            <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 lg:px-14 lg:py-8">
-              <div className="mx-auto flex min-h-[calc(100vh-15rem)] max-w-3xl flex-col rounded-2xl border border-hairline bg-surface-container-lowest px-6 py-8 shadow-card-resting sm:px-10 sm:py-10">
-                <div className="mb-6 flex items-center justify-between border-b border-outline-variant/40 pb-4">
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-8 lg:px-10 lg:py-6">
+              <div className="mx-auto flex h-full min-h-[420px] max-w-3xl flex-col rounded-2xl border border-hairline bg-surface-container-lowest px-6 py-6 shadow-card-resting sm:px-9 sm:py-8">
+                <div className="mb-5 flex items-center justify-between border-b border-outline-variant/40 pb-3.5">
                   <span className="text-label-md text-on-surface-variant">
-                    IELTS Academic &middot; Writing Task 2
+                    {examSystem === "VSTEP_MOET"
+                      ? "VSTEP - Bộ GD&ĐT · Writing Task 2 (0–10.0)"
+                      : "IELTS Academic · Writing Task 2 (0–9.0)"}
                   </span>
                   <span className="text-label-md tabular-nums text-on-surface-variant">
                     Target: Band {user.targetBand.toFixed(1)}
@@ -1068,7 +1169,7 @@ function WritingStudioInner() {
                   onChange={(e) => handleDraftChange(e.target.value)}
                   placeholder="Begin writing your IELTS essay here. Focus on a clear thesis statement, cohesive topic sentences, and precise academic collocations..."
                   spellCheck
-                  className="min-h-[420px] w-full flex-1 resize-none border-0 bg-transparent p-0 font-essay text-essay-reading leading-[1.8] text-on-surface placeholder:text-outline/60 focus:outline-none focus:ring-0"
+                  className="min-h-[320px] w-full flex-1 resize-none border-0 bg-transparent p-0 font-essay text-essay-reading leading-[1.8] text-on-surface placeholder:text-outline/60 focus:outline-none focus:ring-0"
                 />
               </div>
             </div>
@@ -1113,7 +1214,20 @@ function WritingStudioInner() {
         </div>
       </div>
 
-      {/* Grade My Essay Status / Stage 3B Ready Dialog */}
+      {/* AI Grading Framer Motion Progress Stepper Overlay */}
+      <GradingProgressOverlay
+        open={gradingOverlayOpen}
+        activeStep={gradingStep}
+        examSystem={examSystem}
+        errorMessage={gradingError}
+        onRetry={() => void handleGradeEssay()}
+        onClose={() => {
+          setGradingOverlayOpen(false);
+          setGradingError(null);
+        }}
+      />
+
+      {/* Grade My Essay Word-Count Advisory Dialog */}
       <AnimatePresence>
         {gradeDialog && (
           <div

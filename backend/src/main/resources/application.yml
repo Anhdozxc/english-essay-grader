@@ -2,6 +2,8 @@ server:
   port: ${SERVER_PORT:8080}
 
 spring:
+  config:
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
   application:
     name: bandcraft-ai
   datasource:
@@ -35,3 +37,16 @@ app:
   jwt:
     secret: ${JWT_SECRET:bandcraft-dev-local-only-jwt-secret-key-min-256-bits-change-in-prod}
     access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:3600000}
+  ai:
+    provider: ${AI_PROVIDER:gemini}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+      model-free: ${GEMINI_MODEL_FREE:gemini-4-helium}
+      model-pro: ${GEMINI_MODEL_PRO:gemini-4-helium}
+      fallback-models: ${GEMINI_FALLBACK_MODELS:gemini-4-hydrogen,gemini-3.5-flash-lite}
+      thinking-level: ${GEMINI_THINKING_LEVEL:low}
+      connect-timeout-ms: ${GEMINI_CONNECT_TIMEOUT_MS:10000}
+      read-timeout-ms: ${GEMINI_READ_TIMEOUT_MS:45000}
+      max-retries: ${GEMINI_MAX_RETRIES:2}
+      retry-backoff-ms: ${GEMINI_RETRY_BACKOFF_MS:500}

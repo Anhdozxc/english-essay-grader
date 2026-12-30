@@ -3,6 +3,86 @@ export type PlanType = "FREE" | "PRO";
 export type FeedbackLanguage = "VI" | "EN";
 export type TaskType = "IELTS_TASK_1" | "IELTS_TASK_2" | "GENERAL_ESSAY";
 export type EssayStatus = "DRAFT" | "GRADED" | "ARCHIVED";
+export type ExamSystem = "IELTS_TASK2" | "VSTEP_MOET";
+
+export interface CriterionScore {
+  code: string;
+  label: string;
+  score: number;
+  strengths: string[];
+  weaknesses: string[];
+  comment: string;
+}
+
+export interface CriteriaBreakdown {
+  taskResponse: CriterionScore;
+  coherenceCohesion: CriterionScore;
+  lexicalResource: CriterionScore;
+  grammaticalRange: CriterionScore;
+}
+
+export interface EvaluationAnnotation {
+  id: string;
+  category: "GRAMMAR" | "VOCABULARY" | "COHERENCE" | "STRENGTH" | string;
+  criterion: string;
+  originalText: string;
+  startIndex: number;
+  endIndex: number;
+  suggestedText: string;
+  explanation: string;
+}
+
+export interface Band8Upgrade {
+  originalSentence: string;
+  upgradedSentence: string;
+  improvements: string[];
+}
+
+export interface AnnotationCounts {
+  grammar: number;
+  lexical: number;
+  coherence: number;
+  strength: number;
+  total: number;
+}
+
+export interface GradingEvaluationResponse {
+  evaluationId: string;
+  essayId: string;
+  submissionVersionId: string;
+  versionNo: number;
+  essayTitle: string;
+  promptTitle: string;
+  promptText: string;
+  essayContent: string;
+  wordCount: number;
+  timeSpentSeconds: number;
+  examSystem: ExamSystem;
+  examSystemLabel: string;
+  scaleMax: number;
+  overallScore: number;
+  cefrLevel: string;
+  cefrDescription: string;
+  rubricVersion: string;
+  anchorCountUsed: number;
+  feedbackLanguage: FeedbackLanguage;
+  modelName: string;
+  promptTokens: number;
+  completionTokens: number;
+  latencyMs: number;
+  criteria: CriteriaBreakdown;
+  summaryFeedback: string;
+  annotations: EvaluationAnnotation[];
+  band8Upgrades: Band8Upgrade[];
+  annotationCounts: AnnotationCounts;
+  evaluatedAt: string;
+}
+
+export interface GradeEssayPayload {
+  examSystem: ExamSystem;
+  content?: string;
+  timeSpentSeconds?: number;
+}
 
 export interface VocabHint {
   phrase: string;
@@ -196,6 +276,8 @@ function defaultMessageForStatus(status: number): string {
       return "You do not have permission to perform this action.";
     case 409:
       return "This email address is already registered.";
+    case 503:
+      return "Our AI examiner is temporarily busy. Your essay draft is saved—please retry in a moment.";
     default:
       return "Something went wrong while communicating with the server.";
   }
@@ -369,5 +451,26 @@ export const essayApi = {
       method: "PUT",
       body: payload,
     });
+  },
+};
+
+export const gradingApi = {
+  gradeEssay(
+    essayId: string,
+    payload: GradeEssayPayload
+  ): Promise<GradingEvaluationResponse> {
+    return apiRequest<GradingEvaluationResponse>(`/api/essays/${essayId}/grade`, {
+      method: "POST",
+      body: payload,
+    });
+  },
+
+  getLatestEvaluation(essayId: string): Promise<GradingEvaluationResponse> {
+    return apiRequest<GradingEvaluationResponse>(
+      `/api/essays/${essayId}/evaluations/latest`,
+      {
+        method: "GET",
+      }
+    );
   },
 };

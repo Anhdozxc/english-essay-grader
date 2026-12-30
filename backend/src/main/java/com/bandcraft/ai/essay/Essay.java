@@ -50,7 +50,7 @@ public class Essay {
     @Column(name = "latest_version_no", nullable = false)
     private int latestVersionNo = 1;
 
-    @Column(name = "latest_overall_band", precision = 2, scale = 1)
+    @Column(name = "latest_overall_band", precision = 3, scale = 1)
     private BigDecimal latestOverallBand;
 
     @Enumerated(EnumType.STRING)

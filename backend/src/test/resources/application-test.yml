@@ -15,3 +15,16 @@ app:
   jwt:
     secret: bandcraft-test-only-jwt-secret-key-minimum-32-bytes-long-256-bits
     access-expiration-ms: 3600000
+  ai:
+    provider: gemini
+    gemini:
+      api-key: test-only-not-used-with-mockito
+      base-url: https://generativelanguage.googleapis.com
+      model-free: gemini-4-helium
+      model-pro: gemini-4-neon
+      fallback-models: gemini-4-hydrogen,gemini-3.5-flash-lite
+      thinking-level: low
+      connect-timeout-ms: 2000
+      read-timeout-ms: 5000
+      max-retries: 2
+      retry-backoff-ms: 10
